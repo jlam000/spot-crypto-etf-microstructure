@@ -60,12 +60,12 @@ def fetch_yahoo_1d(tickers: list[str]) -> None:
     print(f"[OK] yahoo_etf_daily.csv: {len(df)} rows across {df['symbol'].nunique()} tickers")
 
 
-def fetch_yahoo_15m(tickers: list[str]) -> None:
+def fetch_yahoo_intraday(tickers: list[str], interval: str, out_name: str) -> None:
     rows = []
     for sym in tickers:
         r = SESS.get(
             f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}",
-            params={"range": "60d", "interval": "15m"},
+            params={"range": "60d", "interval": interval},
             timeout=20,
         )
         r.raise_for_status()
@@ -87,8 +87,8 @@ def fetch_yahoo_15m(tickers: list[str]) -> None:
             })
         time.sleep(0.08)
     df = pd.DataFrame(rows).drop_duplicates(["symbol", "ts_ms"]).sort_values(["symbol", "ts_ms"])
-    df.to_csv(RAW_DIR / "yahoo_etf_15m.csv", index=False)
-    print(f"[OK] yahoo_etf_15m.csv: {len(df)} rows across {df['symbol'].nunique()} tickers")
+    df.to_csv(RAW_DIR / out_name, index=False)
+    print(f"[OK] {out_name}: {len(df)} rows across {df['symbol'].nunique()} tickers")
 
 
 def fetch_binance_klines(symbol: str, interval: str, start_ms: int, out_name: str) -> None:
@@ -118,7 +118,7 @@ def fetch_binance_klines(symbol: str, interval: str, start_ms: int, out_name: st
             })
         if len(data) < 1000:
             break
-        cur = int(data[-1][0]) + (86_400_000 if interval == "1d" else 900_000 if interval == "15m" else 3_600_000)
+        cur = int(data[-1][0]) + (86_400_000 if interval == "1d" else 900_000 if interval == "15m" else 300_000 if interval == "5m" else 3_600_000)
         time.sleep(0.05)
     df = pd.DataFrame(rows).drop_duplicates(["symbol", "ts_ms"]).sort_values("ts_ms")
     df.to_csv(RAW_DIR / out_name, index=False)
@@ -153,17 +153,19 @@ def fetch_dvol(ccy: str) -> pd.DataFrame:
 
 def main() -> None:
     fetch_yahoo_1d(["IBIT", "FBTC", "GBTC", "BITO", "ETHA", "ETHE", "BTC=F", "ETH=F", "^GSPC", "^VIX"])
-    fetch_yahoo_15m(["IBIT", "FBTC", "ETHA", "BITO"])
+    fetch_yahoo_intraday(["IBIT", "FBTC", "ETHA", "BITO"], "15m", "yahoo_etf_15m.csv")
+    fetch_yahoo_intraday(["IBIT", "FBTC", "ETHA", "BITO"], "5m", "yahoo_etf_5m.csv")
 
-    # 15m Binance matching Yahoo's 60-day intraday window (+2d buffer)
+    # 15m and 5m Binance matching Yahoo's 60-day intraday window (+2d buffer)
     start_62d = NOW_MS - 62 * 86_400 * 1000
-    b15_btc = fetch_binance_klines("BTCUSDT", "15m", start_62d, "binance_15m_btc.csv")
-    b15_eth = fetch_binance_klines("ETHUSDT", "15m", start_62d, "binance_15m_eth.csv")
+    fetch_binance_klines("BTCUSDT", "15m", start_62d, "binance_15m_btc.csv")
+    fetch_binance_klines("ETHUSDT", "15m", start_62d, "binance_15m_eth.csv")
+    fetch_binance_klines("BTCUSDT", "5m", start_62d, "binance_5m_btc.csv")
+    fetch_binance_klines("ETHUSDT", "5m", start_62d, "binance_5m_eth.csv")
 
-    # 1h Binance spanning 2021-03 .. 2026-12 for pre-ETF vs post-ETF US session structural break!
-    # Fetch BTCUSDT 1h (approx 50,000 bars -> ~50 paginated calls cleanly? Let's fetch trailing 4y = 2022-07..2026-12 = 39 calls at 0.05s = 2.5s!)
-    start_1h = int(pd.Timestamp("2022-07-01", tz="UTC").timestamp() * 1000)
-    fetch_binance_klines("BTCUSDT", "1h", start_1h, "binance_1h_btc.csv")
+    # 1h Binance spanning full 2021-03-24 .. 2026-12 for BTC and ETH (matching DVOL & daily start!)
+    fetch_binance_klines("BTCUSDT", "1h", START_DAILY_MS, "binance_1h_btc.csv")
+    fetch_binance_klines("ETHUSDT", "1h", START_DAILY_MS, "binance_1h_eth.csv")
     fetch_binance_klines("BTCUSDT", "1d", START_DAILY_MS, "binance_1d_btc.csv")
     fetch_binance_klines("ETHUSDT", "1d", START_DAILY_MS, "binance_1d_eth.csv")
 

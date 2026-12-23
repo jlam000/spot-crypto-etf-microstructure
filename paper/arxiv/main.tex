@@ -19,121 +19,92 @@
 \maketitle
 
 \begin{abstract}
-We study the structural collision between traditional U.S. equity market hours (Monday--Friday, 09:30--16:00 ET) and continuous 24/7 cryptocurrency trading across 39,267 hourly Binance spot bars, 12,401 daily U.S. ETF/benchmark observations (\texttt{IBIT}, \texttt{FBTC}, \texttt{GBTC}, \texttt{BITO}, \texttt{ETHA}, \texttt{ETHE}, \texttt{BTC=F}, \texttt{ETH=F}, \texttt{\textasciicircum{}GSPC}, \texttt{\textasciicircum{}VIX}), 6,176 synchronized 15-minute intraday bars, and 2,095 daily Deribit implied volatility (\texttt{DVOL}) records through December 2026. First, Spot ETF adoption concentrated 24/7 Bitcoin discovery into the Wall Street clock: the 35 weekly U.S. equity cash hours (20.8\% of the week) now generate \textbf{34.35\%} of global BTC spot volume (up from \textbf{31.86\%} pre-ETF) and \textbf{39.70\%} of 24/7 return variance, at \textbf{\$132.6M/hr} (\textbf{2.55x} weekend hourly liquidity). At 15-minute resolution, \texttt{IBIT} exhibits an acute bimodal microstructure---\textbf{\$445.94M/15m} at the \texttt{09:30 ET} open bell and a \textbf{2.32x} Authorized Participant (AP) close-auction surge at \texttt{15:45 ET} (\textbf{\$117.73M/15m} vs. \textbf{\$50.72M/15m} midday)---while 24/7 BTC spot absorbs an opening liquidity wave (\textbf{\$43.55M/15m}) without a closing-auction spike. Second, dark-window BTC returns between Friday \texttt{16:00 ET} and the next equity open transmit into \texttt{IBIT} open gaps with near-unitary pass-through ($\beta = 1.0621, t = 32.20, R^2 = 0.8197$) and zero Monday risk-premium distortion ($t = 0.28$), while lagged intraday \texttt{IBIT}-minus-BTC tracking deviations mean-revert by \textbf{22.29\%} at the next opening bell ($t = -2.36, p = 0.0182$), identifying active cross-clock AP arbitrage. Third, comparing dividend-reinvested total returns (\texttt{Adj. Close}) over 2024--2026 reveals that the futures-based \texttt{BITO} suffered \textbf{-5.46 pp/yr} in total-return drag vs. BTC spot (\textbf{-4.65 pp/yr} worse than \texttt{IBIT}), driving an institutional liquidity winner-take-most equilibrium (\texttt{IBIT} capturing \textbf{58.0\%} of 2026 ETF volume vs. \textbf{4.0\%} for 150-bps \texttt{GBTC}). Finally, Deribit \texttt{DVOL} dropped from \textbf{69.93} pre-ETF to \textbf{49.30} post-ETF, with weekend volatility drift nearly halving (\texttt{+0.843} to \texttt{+0.470} DVOL pts/day) and reverting on Mondays (\texttt{-0.293} pts/day).
+We investigate the collision between discrete U.S. equity trading hours (Monday--Friday, 09:30--16:00 ET) and continuous 24/7 cryptocurrency markets across \textbf{50,397} hourly Binance spot bars each for Bitcoin and Ether (\texttt{2021-03} through \texttt{2026-12}), \textbf{18,504} synchronized 5-minute U.S. ETF bars, \textbf{12,398} daily ETF/benchmark rows (\texttt{IBIT}, \texttt{FBTC}, \texttt{GBTC}, \texttt{BITO}, \texttt{ETHA}, \texttt{ETHE}, \texttt{BTC=F}, \texttt{ETH=F}, \texttt{\textasciicircum{}GSPC}, \texttt{\textasciicircum{}VIX}), and \textbf{4,198} daily Deribit \texttt{DVOL} records. Exploiting the \textbf{6.4-month staggered SEC launch gap} between Spot Bitcoin ETFs (January 11, 2024) and Spot Ether ETFs (July 23, 2024) in a Two-Way Fixed Effects Difference-in-Differences design, spot ETF introduction causally shifted \textbf{+2.748 percentage points} of weekly volume ($t = 5.94, p < 0.0001$) and \textbf{+5.697 pp} of return variance ($t = 5.63$) into Wall Street cash hours---robust to excluding November 2022 (\texttt{+2.940 pp, t = 6.34}) and passing a pre-ETF 2023 placebo test ($t = 1.58, p = 0.115$). Comparing 15-minute intraday curves across physical vs. non-physical instruments isolates the Authorized Participant (AP) creation-redemption mechanism: \texttt{IBIT} (\texttt{2.29x} midday volume at \texttt{15:45 ET}), \texttt{ETHA} (\texttt{2.24x}), and \texttt{FBTC} (\texttt{1.76x}) cluster sharply in the closing auction, whereas futures-backed \texttt{BITO} (\texttt{0.66x}) and 24/7 spot BTC/ETH (\texttt{0.96x--0.99x}) show zero closing spike. At 5-minute resolution (\texttt{3,110} contiguous bars), \texttt{IBIT} and Binance BTC co-move at $\rho = 0.9953$ (\texttt{5.20 bps} band SD, \texttt{47.43\% / 52.57\%} Hasbrouck Information Share), while \texttt{IBIT} Granger-leads \texttt{BITO} ($F = 4.05, p = 0.0070$) and Binance ETH leads \texttt{ETHA} ($F = 3.37, p = 0.0177$). Across dark hours, \texttt{IBIT} ($\beta = 1.0621, R^2 = 0.820$) and \texttt{ETHA} ($\beta = 1.0771, R^2 = 0.759$) absorb overnight/weekend spot returns smoothly, while an out-of-sample contrarian AP strategy fading lagged \texttt{IBIT} cash residuals confirms arbitrage-band efficiency unconditionally (\texttt{-2.91 bps} net) yet earns monotonic positive returns once dislocations exceed \textbf{25--75 bps} (\texttt{+10.88 bps} net after \texttt{8 bps} cost, Sharpe \texttt{+0.78} above \texttt{50 bps}). Finally, dividend-reinvested \texttt{BITO} suffered \textbf{-5.46 pp/yr} futures roll drag vs. spot (\texttt{-4.65 pp/yr} vs. \texttt{IBIT}), consolidating flow into low-fee leaders (\texttt{IBIT} \texttt{58.0\%}; \texttt{ETHA} \texttt{90.9\%}), while \texttt{DVOL} dropped (\texttt{69.93 -> 49.30} BTC; \texttt{79.32 -> 65.00} ETH) and turned Monday implied volatility changes sharply negative (\texttt{-0.293} BTC; \texttt{-0.920} ETH pts/day).
 \end{abstract}
 
 \noindent\textbf{JEL Classification:} G12, G14, G15 \quad \textbf{arXiv Suggested Archive:} \texttt{q-fin.TR, q-fin.GN} \\
-\noindent\textbf{Keywords:} Spot Bitcoin ETFs, IBIT, Market Microstructure, Overnight Price Discovery, Closing Auction, Authorized Participant Arbitrage, Futures Roll Drag, DVOL
+\noindent\textbf{Keywords:} Spot Bitcoin ETFs, Spot Ether ETFs, Difference-in-Differences, Closing Auction, Hasbrouck Information Share, Authorized Participant Arbitrage, Futures Roll Drag, DVOL
 \vspace{0.5em}
 \hrule
 \vspace{0.8em}
 
 \section{Introduction}
 
-Traditional capital markets segregate price discovery into discrete exchange hours accompanied by opening and closing batch auctions, leaving overnight and weekend information to accumulate in latent order books until the opening bell. Cryptocurrency markets never close: Binance spot and offshore perpetual futures trade continuously across all 168 hours of the week. The January 11, 2024 U.S. SEC approval of physical Spot Bitcoin ETFs (\texttt{IBIT}, \texttt{FBTC}, converted \texttt{GBTC}), followed by Spot Ether ETFs on July 23, 2024 (\texttt{ETHA}, converted \texttt{ETHE}), created a natural microstructure experiment: institutionalizing Trillion-dollar balance-sheet access through regulated NYSE Arca and Nasdaq wrappers that freeze for 17.5 hours every weeknight and 65.5 hours every weekend.
+Traditional equity exchanges batch order flow into discrete cash sessions (09:30--16:00 ET) anchored by opening and closing auctions, whereas cryptocurrency spot and offshore derivatives trade continuously across all 168 hours of the week. The January 11, 2024 launch of physical U.S. Spot Bitcoin ETFs (\texttt{IBIT}, \texttt{FBTC}, converted \texttt{GBTC}), followed 194 days later by Spot Ether ETFs on July 23, 2024 (\texttt{ETHA}, converted \texttt{ETHE}), integrated regulated institutional wrappers directly into a 24/7 digital underlying asset.
 
-This clock mismatch raises four first-order asset-pricing and microstructure questions:
+Because Bitcoin and Ether spot markets operate side-by-side through identical macro regimes while receiving SEC spot-ETF treatment on staggered dates, this dual launch solves the core identification problem confronting single-asset ETF event studies. We pair that causal \textbf{BTC-vs-ETH staggered Difference-in-Differences} architecture with multi-venue \textbf{5-minute VECM price discovery}, \textbf{mechanism placebos} comparing physical ETFs against cash-settled futures (\texttt{BITO}) and 24/7 spot venues, \textbf{dividend-reinvested futures roll attribution}, and an \textbf{out-of-sample Authorized Participant (AP) basis arbitrage backtest}.
 
-\begin{enumerate}
-\item \textbf{Diurnal Synchronization \& Close-Auction Distortion (H1):} Has ETF creation/redemption shifted 24/7 spot BTC volume and volatility toward U.S. cash-equity hours (\texttt{09:00--15:59 ET}), and do \texttt{IBIT} open/close auction bursts spill over into underlying 24/7 spot order flow?
-\item \textbf{Dark-Market Gap Pass-Through \& AP Arbitrage (H2):} When BTC moves while NYSE/Nasdaq are shut---particularly across the 65.5-hour weekend dark window---do \texttt{IBIT} opening gaps absorb dark returns efficiently, or do Authorized Participants exploit lagged end-of-day basis dislocations at the opening bell?
-\item \textbf{Physical Spot Wrappers vs. Futures Roll Drag (H3):} Adjusting properly for monthly futures-gain cash distributions (\texttt{Adj. Close} total returns), how large is the realized structural cost of rolling CME Bitcoin futures (\texttt{BITO}, 95 bps fee) compared with physical spot trusts (\texttt{IBIT}/\texttt{FBTC}, 25 bps; \texttt{GBTC}, 150 bps), and how has trading share reallocated across issuers?
-\item \textbf{Macro-Equity Integration \& Weekend Volatility Compression (H4):} Did spot ETFs alter BTC's beta to the S\&P 500 (\texttt{\textasciicircum{}GSPC}) and CBOE Volatility Index (\texttt{\textasciicircum{}VIX}), compress CME futures basis, or damp the historical weekend surge in Deribit implied volatility (\texttt{DVOL})?
-\end{enumerate}
+\section{Analytical Mechanism \& Testable Hypotheses}
 
-We answer all four questions using an end-to-end open empirical pipeline through December 2026. Every dataset, regression script, and compiled figure is publicly reproducible.
-
-\section{Data \& Synchronized Clock Construction}
-
-We assemble four complementary datasets via \texttt{scripts/01\_fetch\_all\_data.py}:
+Consider an ETF backed by a 24/7 risky asset whose fundamental log price evolves continuously across U.S. cash hours ($\mathcal{C}$, $35$ hrs/week) and dark hours ($\mathcal{D}$, $133$ hrs/week) as $P_t$. Let APs face convex overnight inventory holding cost $\frac{1}{2}\gamma \sigma^2_{\mathcal{D}}$ when holding unhedged basket mismatches over night/weekend closures, plus creation/redemption execution wedge $\tau_{\text{AP}} > 0$ at daily NYSE/Nasdaq Net Asset Value (NAV) fixing. Optimizing daily basket creation at the 16:00 ET NAV bell implies four sharp predictions:
 
 \begin{enumerate}
-\item \textbf{Daily U.S. ETF \& Macro Panel (\texttt{yahoo\_etf\_daily.csv}, 12,401 rows):} Both unadjusted OHLCV and dividend/split-adjusted \texttt{Adj. Close} total-return series for Spot BTC ETFs (\texttt{IBIT}, \texttt{FBTC}, \texttt{GBTC}), Futures BTC ETF (\texttt{BITO}), Spot/Trust ETH ETFs (\texttt{ETHA}, \texttt{ETHE}), CME front-month futures (\texttt{BTC=F}, \texttt{ETH=F}), and equity benchmarks (\texttt{\textasciicircum{}GSPC}, \texttt{\textasciicircum{}VIX}), spanning up to six years and yielding a common post-launch Bitcoin ETF panel from \textbf{2024-01-11 through 2026-12-21} (\textbf{740} U.S. equity trading days).
-\item \textbf{Synchronized 15-Minute Intraday ETF Bars (\texttt{yahoo\_etf\_15m.csv}, 6,176 rows):} 60-day intraday 15-minute buckets for \texttt{IBIT}, \texttt{FBTC}, \texttt{ETHA}, and \texttt{BITO}, capturing \textbf{42--43} full equity sessions at \texttt{09:30--15:45 ET} slot precision.
-\item \textbf{24/7 Continuous Spot Crypto Klines (\texttt{binance\_1h\_btc.csv} \& \texttt{binance\_15m\_btc.csv}):} \textbf{39,267} hourly Binance \texttt{BTCUSDT} bars (\texttt{2022-07-01} through \texttt{2026-12-23}) split into exact Eastern Time (\texttt{America/New\_York}) pre-ETF and post-ETF regimes, plus \textbf{5,952} synchronized 15-minute bars (\texttt{2026-10-22} through \texttt{2026-12-23}) and daily spot histories from \texttt{2021-03-24}.
-\item \textbf{Options Implied Volatility (\texttt{deribit\_dvol\_daily.csv}, 4,198 rows):} Daily Deribit BTC and ETH \texttt{DVOL} closes covering \textbf{2,095} daily volatility changes across both pre-ETF and post-ETF regimes.
+\item \textbf{Closing-Auction Concentration vs. Non-Physical Placebos (H1):} To avoid carrying unhedged ETF-vs-spot balance-sheet risk across the dark window $\mathcal{D}$, APs concentrate creation/redemption hedging at \texttt{15:45--16:00 ET}. Therefore, physical NAV-redeemed wrappers (\texttt{IBIT}, \texttt{FBTC}, \texttt{ETHA}) must display an acute \texttt{15:45 ET} volume spike ($V_{15:45} / V_{12:00} \gg 1$), whereas cash-settled CME futures ETFs (\texttt{BITO}) and continuous 24/7 crypto spot exchanges exhibit no closing-auction surge ($V_{15:45} / V_{12:00} \le 1$).
+\item \textbf{Staggered Causal Concentration (H2):} Treated spot ETFs channel traditional institutional rebalancing into $\mathcal{C}$, lifting BTC's U.S.-cash volume and variance share \emph{relative to untreated ETH} specifically during \texttt{[2024-01-11 .. 2024-07-22]}, before ETH converges post \texttt{2024-07-23}.
+\item \textbf{Intraday Coupling \& Threshold-Bounded Overnight Reversion (H3):} During $\mathcal{C}$, ETFs and 24/7 spot share continuous 5-minute arbitrage locking spreads within $\pm\tau_{\text{AP}}$. At the next 09:30 ET open, dark-window spot returns pass through into ETF opening gaps one-for-one without a systematic Monday premium, while end-of-day basis deviations $b_{t-1}$ mean-revert partially ($\delta \in (-1, 0)$) so that AP arbitrage yields positive net profits \emph{only} when $|b_{t-1}|$ clears round-trip hedging costs.
+\item \textbf{Structural Fee/Roll Consolidation \& Weekend Implied-Vol Compression (H4):} Dividend-reinvested futures ETFs suffer persistent CME contango drag ($c_{\text{roll}} + f_{\text{BITO}} > f_{\text{IBIT}}$), driving volume into the lowest-fee physical trust (\texttt{IBIT}, \texttt{ETHA}), while Monday ETF liquidity dampens weekend implied-volatility hoarding (\texttt{DVOL}).
 \end{enumerate}
 
-To decompose Wall Street cash trading from dark-market discovery on every trading day $t$, we align Binance hourly spot closes to Eastern Time boundaries and define:
+\section{Data \& Empirical Design}
 
-\begin{equation}
-r^{\text{gap}}_{\text{IBIT}, t} = \ln\!\left(\frac{O_{\text{IBIT}, t}}{C_{\text{IBIT}, t-1}}\right), \qquad r^{\text{dark}}_{\text{BTC}, t} = \ln\!\left(\frac{P^{\text{NY open}}_{\text{BTC}, t}}{P^{\text{NY close}}_{\text{BTC}, t-1}}\right)
-\end{equation}
+Via \texttt{scripts/01\_fetch\_all\_data.py}, we assemble a five-part dataset through December 2026:
 
-\begin{equation}
-r^{\text{cash}}_{\text{IBIT}, t} = \ln\!\left(\frac{C_{\text{IBIT}, t}}{O_{\text{IBIT}, t}}\right), \qquad r^{\text{cash}}_{\text{BTC}, t} = \ln\!\left(\frac{P^{\text{NY close}}_{\text{BTC}, t}}{P^{\text{NY open}}_{\text{BTC}, t}}\right)
-\end{equation}
-
-where the cash-hour basis residual $b_t = 100 \cdot (r^{\text{cash}}_{\text{IBIT}, t} - r^{\text{cash}}_{\text{BTC}, t})$ measures end-of-day ETF dislocation relative to underlying 24/7 spot.
-
-\section{Hypotheses \& Econometric Framework}
-
-We test four formal hypotheses using heteroskedasticity-consistent (\texttt{HC3}) and Newey--West (\texttt{HAC}, 5 lags) standard errors:
-
-\begin{itemize}
-\item \textbf{Hypothesis H1 (Diurnal Concentration \& Closing-Auction Clustering):} \emph{U.S. spot ETFs shift 24/7 spot BTC volume and variance shares toward U.S. equity cash hours (09:00--15:59 ET) relative to pre-ETF baselines, while generating acute bimodal \texttt{IBIT} volume concentration at \texttt{09:30 ET} (open) and \texttt{15:45 ET} (AP close auction).}
-\item \textbf{Hypothesis H2 (Dark-Window Pass-Through \& Overnight AP Arbitrage):} \emph{IBIT opening gaps pass through dark-market BTC returns one-for-one without a systematic Monday premium, while lagged cash-session dislocations $b_{t-1}$ mean-revert at the next \texttt{09:30 ET} opening bell:}
-\end{itemize}
-
-\begin{equation}
-r^{\text{gap}}_{\text{IBIT}, t} - r^{\text{dark}}_{\text{BTC}, t} = \alpha + \delta \, b_{t-1} + \varepsilon_t, \qquad H_0: \delta = 0 \text{ vs. } H_1: \delta < 0.
-\end{equation}
-
-\begin{itemize}
-\item \textbf{Hypothesis H3 (Structural Roll Drag \& Issuer Consolidation):} \emph{Using dividend-reinvested total returns (\texttt{Adj. Close}), futures-backed \texttt{BITO} exhibits multi-hundred-basis-point annual CAGR underperformance vs. low-fee physical spot ETFs (\texttt{IBIT}, \texttt{FBTC}), accelerating volume consolidation into the lowest-spread physical leader.}
-\item \textbf{Hypothesis H4 (Macro Integration \& Weekend Volatility Compression):} \emph{Institutional ETF arbitrage deepens S\&P 500 / VIX co-movement and compresses the historical Saturday--Sunday implied volatility buildup ($\Delta \text{DVOL}$) observed pre-ETF.}
-\end{itemize}
+\begin{enumerate}
+\item \textbf{Continuous 24/7 Hourly Spot Panel (\texttt{2021-03-24 .. 2026-12-23}):} \textbf{50,397} hourly bars each for Binance \texttt{BTCUSDT} and \texttt{ETHUSDT}, matching the complete history of Deribit options implied volatility.
+\item \textbf{Daily ETF \& Macro Panel (\texttt{yahoo\_etf\_daily.csv}, 12,398 rows):} Both unadjusted OHLCV and dividend/split-adjusted \texttt{Adj. Close} total returns for \texttt{IBIT}, \texttt{FBTC}, \texttt{GBTC}, \texttt{BITO} (740 common equity days \texttt{2024-01-11 .. 2026-12-21}), \texttt{ETHA}, \texttt{ETHE} (608 days \texttt{2024-07-23 .. 2026-12-21}), CME \texttt{BTC=F}/\texttt{ETH=F}, \texttt{\textasciicircum{}GSPC}, and \texttt{\textasciicircum{}VIX}.
+\item \textbf{High-Frequency Synchronized 5-Minute \& 15-Minute Intraday Bars:} \textbf{18,504} \texttt{5m} and \textbf{6,176} \texttt{15m} Yahoo bars across \texttt{IBIT}, \texttt{FBTC}, \texttt{ETHA}, and \texttt{BITO} matched timestamp-for-timestamp against \textbf{17,856} \texttt{5m} and \textbf{5,952} \texttt{15m} Binance \texttt{BTCUSDT} and \texttt{ETHUSDT} spot bars (\texttt{2026-10-22 .. 2026-12-23}).
+\item \textbf{Options Implied Volatility (\texttt{deribit\_dvol\_daily.csv}, 4,198 rows):} Daily \texttt{BTC} and \texttt{ETH} \texttt{DVOL} indices (\texttt{2021-03-24 .. 2026-12-22}).
+\end{enumerate}
 
 \section{Empirical Results}
 
-\subsection{24/7 Session Concentration \& the 15-Minute Close Auction Bell (H1)}
+\subsection{24/7 Clock Concentration \& Physical Closing-Auction Mechanism Tests (H1)}
 
-Table 1A documents the redistribution of 24/7 Binance spot BTC activity across three weekly clock windows before and after January 11, 2024. Despite spanning only 35 of the week's 168 hours (\textbf{20.8\%} of clock time), U.S. equity cash hours (\texttt{09:00--15:59 ET}) increased their share of global BTC spot volume by \textbf{+2.49 percentage points} from \textbf{31.86\%} pre-ETF to \textbf{34.35\%} post-ETF, capturing \textbf{39.70\%} of 24/7 return variance. Average hourly BTC dollar volume during Wall Street hours reaches \textbf{\$132.6M/hr}---nearly double weekday overnight hours (\textbf{\$74.8M/hr}) and \textbf{2.55x} weekend dark hours (\textbf{\$52.1M/hr}).
-
-\begin{table}[htbp]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
-\toprule
-Era & Weekly Window & Hours & Vol Share (\%) & Var Share (\%) & Mean Vol (\$M/hr) & Mean Abs Ret (bps) \\
-\midrule
-Post-ETF (2024--2026) & U.S. Equity Cash (09:00--15:59 ET) & 5,383 & \textbf{34.35} & \textbf{39.70} & \textbf{132.6} & \textbf{49.28} \\
-Post-ETF (2024--2026) & Weekday Overnight (16:00--08:59 ET) & 13,072 & 47.09 & 42.50 & 74.8 & 31.28 \\
-Post-ETF (2024--2026) & Weekend Dark Market (Sat--Sun) & 7,392 & 18.56 & 17.80 & 52.1 & 24.47 \\
-Pre-ETF (2022--2024) & U.S. Equity Cash (09:00--15:59 ET) & 2,792 & 31.86 & 39.18 & 203.8 & 43.71 \\
-Pre-ETF (2022--2024) & Weekday Overnight (16:00--08:59 ET) & 6,787 & 48.01 & 47.42 & 126.3 & 29.33 \\
-Pre-ETF (2022--2024) & Weekend Dark Market (Sat--Sun) & 3,841 & 20.14 & 13.41 & 93.6 & 21.08 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\emph{24/7 Binance BTC spot volume and squared-return variance concentration across weekly Wall Street clock windows (\texttt{N = 39,267} hourly bars).}
-
-Table 1B zooms in on synchronized 15-minute intraday slots across \textbf{42--43} recent equity sessions. \texttt{IBIT} exhibits a pronounced U-shaped institutional curve: trading peaks at \textbf{\$445.94M/15m} at \texttt{09:30 ET} (\texttt{257.27 bps} absolute return reflecting overnight/weekend price absorption), compresses to \textbf{\$50.72M/15m} at \texttt{12:00 ET} midday, and surges \textbf{2.32x} to \textbf{\$117.73M/15m} during the final \texttt{15:45 ET} closing auction window as APs net daily creation/redemption baskets. By contrast, 24/7 Binance BTC spot volume spikes synchronously at \texttt{09:30 ET} (\textbf{\$43.55M/15m}, \texttt{56.47 bps} absolute return) to arbitrage the opening bell, yet remains flat at the U.S. close (\textbf{\$18.64M} midday vs. \textbf{\$18.22M} at \texttt{15:45 ET}).
+Table 1A compares 24/7 volume and squared-return variance concentration across the 168-hour week over the full \textbf{50,397-hour} sample per asset. U.S. equity cash hours (\texttt{09:00--15:59 ET}, 20.8\% of the week) increased from \textbf{30.19\%} to \textbf{34.35\%} of global BTC volume (\textbf{+4.16 pp}) and from \textbf{31.61\%} to \textbf{39.69\%} of BTC return variance (\textbf{+8.08 pp}). Ethereum shows the exact parallel post-July 2024 shift: U.S. cash volume share rose \textbf{+3.70 pp} (\texttt{28.96\% -> 32.66\%}) and variance share jumped \textbf{+6.25 pp} (\texttt{29.46\% -> 35.71\%}).
 
 \begin{table}[htbp]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccc}
+\begin{tabular}{lccccccc}
 \toprule
-NY Time Slot & Matched Days & IBIT Mean Vol (\$M/15m) & BTC Spot Mean Vol (\$M/15m) & BTC Abs Ret (bps) & IBIT Abs Ret (bps) \\
+Asset & Era & Weekly Window & Hours & Vol Share (\%) & Var Share (\%) & Mean Vol (\$M/hr) & Abs Ret (bps) \\
 \midrule
-\texttt{09:30} Open Bell & 43 & \textbf{445.94} & \textbf{43.55} & \textbf{56.47} & \textbf{257.27} \\
-\texttt{09:45} Post-Open & 43 & 140.59 & 36.80 & 39.60 & 39.96 \\
-\texttt{10:00} Morning & 43 & 107.18 & 36.53 & 45.11 & 46.39 \\
-\texttt{12:00} Midday Trough & 43 & \textbf{50.72} & 18.64 & 25.47 & 25.76 \\
-\texttt{15:00} Pre-Close & 42 & 60.05 & 18.79 & 23.68 & 24.01 \\
-\texttt{15:30} Imbalance & 42 & 69.25 & 18.49 & 18.36 & 18.77 \\
-\texttt{15:45} AP Close Auction & 42 & \textbf{117.73} & 18.22 & 19.83 & 19.83 \\
+BTC & Post-ETF (2024--2026) & U.S. Equity Cash (09:00--15:59 ET) & 5,383 & \textbf{34.35} & \textbf{39.69} & \textbf{132.6} & \textbf{49.28} \\
+BTC & Post-ETF (2024--2026) & Weekday Overnight (16:00--08:59 ET) & 13,077 & 47.09 & 42.51 & 74.8 & 31.28 \\
+BTC & Post-ETF (2024--2026) & Weekend Dark Market (Sat--Sun) & 7,392 & 18.56 & 17.80 & 52.1 & 24.47 \\
+BTC & Pre-ETF (2021--2024) & U.S. Equity Cash (09:00--15:59 ET) & 5,116 & 30.19 & 31.61 & 175.8 & 53.07 \\
+ETH & Post-ETF (2024--2026) & U.S. Equity Cash (09:00--15:59 ET) & 4,417 & \textbf{32.66} & \textbf{35.71} & \textbf{81.3} & \textbf{64.08} \\
+ETH & Pre-ETF (2021--2024) & U.S. Equity Cash (09:00--15:59 ET) & 6,082 & 28.96 & 29.46 & 75.2 & 64.41 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\emph{Synchronized 15-minute intraday volume and absolute return bell curve across recent trading sessions.}
+\emph{Full 50,397-hour per-asset distribution of global Binance spot dollar volume and squared returns (2021-03-24 to 2026-12-23).}
+
+Table 1B provides a sharp \textbf{mechanism placebo test} at 15-minute intraday granularity across \textbf{44--58} equity sessions. All three physical spot trusts exhibit massive closing-auction surges at \texttt{15:45 ET}: \textbf{\texttt{IBIT} \texttt{2.29x} midday} (\textbf{\$112.80M} vs. \textbf{\$49.28M}), \textbf{\texttt{ETHA} \texttt{2.24x} midday} (\textbf{\$34.98M} vs. \textbf{\$15.61M}), and \textbf{\texttt{FBTC} \texttt{1.76x} midday}. Conversely, cash-settled futures ETF \texttt{BITO}---trading on the exact same NYSE Arca tape---displays a \textbf{\texttt{0.66x}} ratio (declining monotonically into the close), while continuous Binance BTC (\texttt{0.96x}) and ETH (\texttt{0.99x}) remain completely flat at \texttt{15:45 ET} after spiking synchronously at the \texttt{09:30 ET} Wall Street open.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Instrument & Type / Mechanism & Days & 09:30 Open (\$M) & 12:00 Midday (\$M) & 15:45 Close (\$M) & Close / Midday Ratio & Open+Close Share (\%) \\
+\midrule
+\texttt{IBIT} & Physical Spot BTC ETF & 58 & \textbf{414.66} & 49.28 & \textbf{112.80} & \textbf{2.29x} & \textbf{26.73} \\
+\texttt{ETHA} & Physical Spot ETH ETF & 58 & \textbf{87.44} & 15.61 & \textbf{34.98} & \textbf{2.24x} & \textbf{23.62} \\
+\texttt{FBTC} & Physical Spot BTC ETF & 58 & 37.58 & 8.55 & 15.03 & \textbf{1.76x} & 18.42 \\
+\texttt{BITO} & CME Futures ETF (Placebo) & 58 & 46.04 & 36.62 & 24.10 & \textbf{0.66x} & 7.59 \\
+\texttt{BTCUSDT} & 24/7 Spot Exchange (Placebo) & 44 & \textbf{42.72} & 18.37 & 17.57 & \textbf{0.96x} & 10.86 \\
+\texttt{ETHUSDT} & 24/7 Spot Exchange (Placebo) & 44 & \textbf{16.49} & 7.88 & 7.79 & \textbf{0.99x} & 10.46 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{15-minute cash-session intraday concentration: Physical NAV-creation ETFs (\texttt{IBIT}, \texttt{ETHA}, \texttt{FBTC}) vs. CME futures (\texttt{BITO}) and 24/7 spot exchanges.}
 
 \begin{figure}[htbp]
 \centering
@@ -141,87 +112,15 @@ NY Time Slot & Matched Days & IBIT Mean Vol (\$M/15m) & BTC Spot Mean Vol (\$M/1
 \caption{Diurnal Bell and Session Concentration}
 \end{figure}
 
-\subsection{ETF Volume Migration, Structural Tracking Error, and Futures Roll Drag (H3)}
+\subsection{Causal Identification: Staggered BTC vs. ETH Difference-in-Differences (H2)}
 
-Table 2 evaluates the 740-day common sample (\texttt{2024-01-11} through \texttt{2026-12-21}) across the four primary U.S. Bitcoin ETFs, strictly computing cumulative return and CAGR from \texttt{Adj. Close} so that \texttt{BITO}'s monthly cash distributions are fully reinvested. Over this horizon, Binance BTC spot moved from \texttt{\$46,339.16} to \texttt{\$45,047.52} (\textbf{-0.95\% CAGR}).
+To isolate the causal ETF treatment from global crypto cycles, we estimate a Two-Way Fixed Effects (TWFE) Difference-in-Differences specification with \textbf{asset fixed effects} and \textbf{date fixed effects} ($\gamma_t$), exploiting the January 11 vs. July 23, 2024 approval gap:
 
-\begin{table}[htbp]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccc}
-\toprule
-ETF Product & Expense Ratio (bps) & Mean Vol (\$M/day) & 2024 Vol Share (\%) & 2026 Vol Share (\%) & Cum. Total Ret (\%) & Total Ret CAGR (\%) & Gap vs. BTC Spot (pp/yr) \\
-\midrule
-BlackRock iShares (\texttt{IBIT}) & 25 & \textbf{2,166.8} & 53.7 & \textbf{58.0} & -5.11 & -1.77 & -0.81 \\
-Fidelity Wise Origin (\texttt{FBTC}) & 25 & 373.7 & 16.8 & 8.1 & -5.04 & \textbf{-1.74} & \textbf{-0.79} \\
-Grayscale Trust (\texttt{GBTC}) & 150 & 285.5 & 17.3 & 4.0 & -6.41 & -2.23 & -1.27 \\
-ProShares Futures (\texttt{BITO}) & 95 & 561.1 & 12.2 & 29.8 & \textbf{-17.74} & \textbf{-6.42} & \textbf{-5.46} \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\begin{equation}
+(y_{\text{BTC}, t} - y_{\text{ETH}, t}) = \alpha_{\Delta} + \beta_{\text{DiD}} \left(\text{Treated}_{\text{BTC}, t} - \text{Treated}_{\text{ETH}, t}\right) + u_t
+\end{equation}
 
-\emph{Liquidity migration and dividend-reinvested total-return tracking efficiency across U.S. Bitcoin ETFs (2024-01-11 to 2026-12-21; benchmark Binance BTC Spot CAGR = -0.95\%).}
-
-Two structural results emerge:
-
-\begin{enumerate}
-\item \textbf{Fee-and-Liquidity Consolidation:} \texttt{IBIT} averages \textbf{\$2,166.8M/day} and expanded its 4-ETF composite volume share from \textbf{53.7\%} in 2024 to \textbf{58.0\%} in 2026, whereas 150-bps \texttt{GBTC} collapsed from \textbf{17.3\%} to \textbf{4.0\%} and trailed spot by \textbf{-1.27 pp/yr} (partially cushioned by closure of its early conversion discount). Both 25-bps leaders (\texttt{IBIT}, \texttt{FBTC}) tracked within \textbf{-0.79 to -0.81 pp/yr} of UTC spot close.
-\item \textbf{CME Futures Roll Drag:} Even after reinvesting 100\% of distributions via \texttt{Adj. Close}, futures-based \texttt{BITO} delivered \textbf{-17.74\%} cumulative total return (\textbf{-6.42\% CAGR})---lagging BTC spot by \textbf{-5.46 pp/yr} and physical \texttt{IBIT} by \textbf{-4.65 pp/yr}. Subtracting \texttt{BITO}'s 95 bps expense ratio implies approximately \textbf{\textasciitilde{}3.7--4.5 pp/yr} of pure CME front-month contango roll cost over 2024--2026, demonstrating why buy-and-hold allocators migrated irreversibly to physical trusts while short-horizon tactical desks still utilized \texttt{BITO} (\textbf{29.8\%} of 2026 trading volume).
-\end{enumerate}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.96\textwidth]{figures/fig2_etf_share_migration_and_drag.png}
-\caption{ETF Share Migration and Total Return Drag}
-\end{figure}
-
-\subsection{Overnight \& Weekend Price Discovery and AP Arbitrage Mean-Reversion (H2)}
-
-Table 3 presents HC3 and HAC regressions for opening-gap price discovery (\texttt{H2a}--\texttt{H2c}), macro-equity integration (\texttt{H3a}), implied volatility seasonality (\texttt{H3b}), and CME futures basis (\texttt{H3c}).
-
-\begin{table}[htbp]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccc}
-\toprule
-Regression Specification & Regressor & Coef & Std. Err. & t-Stat & p-Value & N & R-Squared \\
-\midrule
-H2a: IBIT Open Gap (\%) & Intercept & -0.0041 & 0.0190 & -0.21 & 0.8310 & 738 & \textbf{0.8197} \\
-H2a: IBIT Open Gap (\%) & \texttt{btc\_dark\_pct} & \textbf{1.0621} & 0.0330 & \textbf{32.20} & 0.0000 & 738 & \textbf{0.8197} \\
-H2a: IBIT Open Gap (\%) & \texttt{is\_monday} & 0.0525 & 0.1847 & 0.28 & 0.7761 & 738 & \textbf{0.8197} \\
-H2b: IBIT Gap Residual (\%) & Intercept & 0.0103 & 0.0384 & 0.27 & 0.7878 & 737 & 0.0066 \\
-H2b: IBIT Gap Residual (\%) & \texttt{ibit\_prem\_lag} & \textbf{-0.2229} & 0.0944 & \textbf{-2.36} & \textbf{0.0182} & 737 & 0.0066 \\
-H2c: IBIT Cash Return (\%) & \texttt{btc\_cash\_pct} & \textbf{0.9929} & 0.0078 & \textbf{126.63} & 0.0000 & 737 & \textbf{0.9638} \\
-H2c: IBIT Cash Return (\%) & \texttt{ibit\_prem\_lag} & 0.0637 & 0.0437 & 1.46 & 0.1447 & 737 & \textbf{0.9638} \\
-H3a: BTC Equity-Day Ret (\%) & \texttt{gspc\_pct} (S\&P 500) & \textbf{1.1041} & 0.1728 & \textbf{6.39} & 0.0000 & 1,444 & 0.1576 \\
-H3a: BTC Equity-Day Ret (\%) & \texttt{gspc\_x\_post} & -0.3012 & 0.2438 & -1.24 & 0.2166 & 1,444 & 0.1576 \\
-H3a: BTC Equity-Day Ret (\%) & \texttt{d\_vix} & \textbf{-0.2344} & 0.0966 & \textbf{-2.43} & \textbf{0.0153} & 1,444 & 0.1576 \\
-H3b: Daily Change in DVOL & \texttt{is\_wknd\_day} & \textbf{1.3057} & 0.1964 & \textbf{6.65} & 0.0000 & 2,095 & 0.1391 \\
-H3b: Daily Change in DVOL & \texttt{wknd\_x\_post} & \textbf{-0.5591} & 0.3043 & \textbf{-1.84} & 0.0661 & 2,095 & 0.1391 \\
-H3b: Daily Change in DVOL & \texttt{r\_btc\_pct} & \textbf{-0.4421} & 0.0912 & \textbf{-4.85} & 0.0000 & 2,095 & 0.1391 \\
-H3c: CME BTC=F Basis (\%) & Intercept & \textbf{0.5449} & 0.1621 & \textbf{3.36} & 0.0008 & 716 & 0.0064 \\
-H3c: CME BTC=F Basis (\%) & \texttt{\textasciicircum{}VIX\_c} & \textbf{-0.0170} & 0.0087 & \textbf{-1.96} & 0.0506 & 716 & 0.0064 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\emph{Econometric tests of overnight/weekend gap pass-through (\texttt{H2a--H2c}, HC3 SEs) and macro/DVOL/CME basis integration (\texttt{H3a--H3c}, HAC 5-lag SEs).}
-
-During U.S. equity cash hours (\texttt{H2c}), \texttt{IBIT} tracks 24/7 BTC spot almost identically ($\beta = 0.9929, t = 126.63, R^2 = 0.9638$). When Wall Street re-opens (\texttt{H2a}), dark-window Binance returns pass directly into \texttt{IBIT} opening gaps ($\beta = 1.0621, SE = 0.0330, t = 32.20, R^2 = 0.8197$), with zero systematic Monday anomaly ($+0.0525\%, t = 0.28$). Crucially, \texttt{H2b} confirms active cross-clock arbitrage: when \texttt{IBIT} closes above or below spot-implied parity during day $t-1$ ($b_{t-1}$), \textbf{22.29\%} of that dislocation reverts in the next morning's opening gap residual ($\delta = -0.2229, SE = 0.0944, t = -2.36, p = 0.0182$), reflecting AP inventory hedging across Binance/CME futures overnight.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.96\textwidth]{figures/fig3_weekend_gap_passthrough.png}
-\caption{Weekend Gap Pass-Through and AP Arbitrage}
-\end{figure}
-
-\subsection{Macro Integration \& Weekend Implied Volatility Moderation (H4)}
-
-Table 4 summarizes pre-ETF vs. post-ETF macro co-movement across \textbf{1,444} equity trading days and Deribit implied volatility across \textbf{2,095} daily observations.
+with 5-lag Newey--West HAC standard errors. By construction, $\gamma_t$ cancels every common daily macro shock, and $\text{Treated}_{\text{BTC}, t} - \text{Treated}_{\text{ETH}, t} = 1$ exclusively across \texttt{[2024-01-11 .. 2024-07-22]}.
 
 \begin{table}[htbp]
 \centering
@@ -230,17 +129,147 @@ Table 4 summarizes pre-ETF vs. post-ETF macro co-movement across \textbf{1,444} 
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
-Era & Equity Days & Corr(BTC, S\&P 500) & Corr(BTC, dVIX) & Mean DVOL & Weekend Mean dDVOL & Monday Mean dDVOL \\
+Sample Window & Dependent Variable ($y_{\text{BTC}} - y_{\text{ETH}}$) & DiD Coef ($\beta_{\text{DiD}}$) & HAC SE & t-Stat & p-Value & Equity / Cal Days \\
 \midrule
-Pre-ETF (2021-03 to 2024-01) & 704 & 0.3842 & -0.3461 & \textbf{69.93} & \textbf{+0.843} & +0.019 \\
-Post-ETF (2024-01 to 2026-12) & 740 & \textbf{0.4009} & \textbf{-0.3702} & \textbf{49.30} & \textbf{+0.470} & \textbf{-0.293} \\
+Clean 2x2 Staggered (2021-03 to 2024-07-22) & U.S. Cash Volume Share (pp) & \textbf{+2.748} & 0.463 & \textbf{5.94} & 0.0000 & 869 \\
+Clean 2x2 Staggered (2021-03 to 2024-07-22) & U.S. Cash Variance Share (pp) & \textbf{+5.697} & 1.012 & \textbf{5.63} & 0.0000 & 869 \\
+Clean 2x2 Staggered (2021-03 to 2024-07-22) & Deribit DVOL Spread (pts) & \textbf{+5.273} & 1.214 & \textbf{4.34} & 0.0000 & 1,215 \\
+Full Sample TWFE (2021-03 to 2026-12-22) & U.S. Cash Volume Share (pp) & \textbf{+2.942} & 0.463 & \textbf{6.36} & 0.0000 & 1,500 \\
+Full Sample TWFE (2021-03 to 2026-12-22) & U.S. Cash Variance Share (pp) & \textbf{+4.694} & 0.973 & \textbf{4.83} & 0.0000 & 1,500 \\
+Robustness: Excluding Nov 2022 FTX Crisis & U.S. Cash Volume Share (pp) & \textbf{+2.940} & 0.464 & \textbf{6.34} & 0.0000 & 1,478 \\
+Placebo: False Break 2023-01-11 Pre-ETF & U.S. Cash Volume Share (pp) & +0.621 & 0.394 & 1.58 & 0.1150 & 731 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\emph{Structural shift in Bitcoin macro-equity correlation and Deribit \texttt{DVOL} weekend dynamics before vs. after U.S. Spot ETF launch.}
+\emph{Staggered Difference-in-Differences (asset + date fixed effects, 5-lag HAC SEs) with Nov 2022 FTX exclusion and 2023 pre-ETF placebo validation.}
 
-Equity market integration remained structurally elevated (\texttt{corr(BTC, S\&P 500)} shifting from \textbf{0.3842} to \textbf{0.4009}; \texttt{corr(BTC, dVIX)} deepening from \textbf{-0.3461} to \textbf{-0.3702}), with BTC loading significantly on S\&P 500 returns ($\beta = 1.1041, t = 6.39$) and inversely on VIX spikes ($\beta = -0.2344, t = -2.43$)---without an abrupt structural break in equity beta (\texttt{gspc\_x\_post} $t = -1.24$), indicating that institutionalization stabilized rather than created macro beta. Simultaneously, option-market microstructure transformed: average \texttt{DVOL} fell by more than 20 points (\textbf{69.93} to \textbf{49.30}), the pre-ETF weekend volatility ramp (\texttt{+1.3057} DVOL pts/day, $t = 6.65$) attenuated post-ETF (\texttt{wknd\_x\_post} $= -0.5591, t = -1.84, p = 0.0661$), and post-ETF volatility systematically crushes upon Monday's Wall Street open (\texttt{-0.293} vs. \texttt{+0.019} pre-ETF) as ETF liquidity restores hedged gamma supply. CME futures basis averages \textbf{+0.5449\%} ($t = 3.36$) and tightens significantly during VIX stress ($\beta_{\text{VIX}} = -0.0170, t = -1.96$).
+In both the canonical pre-ETH 2$\times$2 window (\textbf{+2.748 pp}, $t = 5.94$) and full TWFE sample (\textbf{+2.942 pp}, $t = 6.36$), Bitcoin's Wall Street cash-hour share jumped significantly ahead of untreated Ethereum immediately upon January 11, 2024, and variance shifted \textbf{+5.697 pp} ($t = 5.63$). Excluding the November 2022 FTX crisis leaves the coefficient unchanged (\textbf{+2.940 pp}, $t = 6.34$), while a false placebo break on January 11, 2023 produces no statistically significant jump ($t = 1.58, p = 0.1150$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig5_staggered_did_and_ap_arb.png}
+\caption{Staggered Diff-in-Diff and OOS AP Payoffs}
+\end{figure}
+
+\subsection{Fee Consolidation, CME Roll Drag, and Dual-Asset Liquidity Equilibrium (H4)}
+
+Table 2 compares dividend-reinvested (\texttt{Adj. Close}) total returns and market shares across both Bitcoin ETFs (\texttt{2024-01-11 .. 2026-12-21}, Binance BTC Spot \texttt{-0.95\%} CAGR) and Ether ETFs (\texttt{2024-07-23 .. 2026-12-21}).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ETF Product & Fee (bps) & Mean Vol (\$M/d) & 2024 Share (\%) & 2026 Share (\%) & Cum. Total Ret (\%) & Total Ret CAGR (\%) & Gap vs. Spot (pp/yr) \\
+\midrule
+BTC: BlackRock (\texttt{IBIT}) & 25 & \textbf{2,166.8} & 53.7 & \textbf{58.0} & -5.11 & -1.77 & -0.81 \\
+BTC: Fidelity (\texttt{FBTC}) & 25 & 373.7 & 16.8 & 8.1 & -5.04 & \textbf{-1.74} & \textbf{-0.79} \\
+BTC: Grayscale (\texttt{GBTC}) & 150 & 285.5 & 17.3 & 4.0 & -6.41 & -2.23 & -1.27 \\
+BTC: ProShares Futures (\texttt{BITO}) & 95 & 561.1 & 12.2 & 29.8 & \textbf{-17.74} & \textbf{-6.42} & \textbf{-5.46} \\
+ETH: BlackRock (\texttt{ETHA}) & 25 & \textbf{598.7} & 48.0 & \textbf{90.9} & -57.80 & -30.07 & \textbf{-0.35} \\
+ETH: Grayscale (\texttt{ETHE}) & 250 & 107.8 & 52.0 & 9.1 & -59.28 & -31.10 & -1.38 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{Dividend-reinvested total return tracking (\texttt{Adj. Close}) and market-share consolidation across U.S. Bitcoin and Ether ETFs.}
+
+Winner-take-most consolidation holds identically across both assets: \texttt{IBIT} captured \textbf{58.0\%} of 2026 BTC ETF volume (\texttt{\textasciitilde{}78\%} by Q4 2026) and \texttt{ETHA} captured \textbf{90.9\%} of 2026 ETH ETF volume (at just \textbf{-0.35 pp/yr} tracking lag vs. \texttt{ETH} spot), while 150--250 bps legacy Grayscale trusts fell to single-digit shares (\texttt{4.0\%} \texttt{GBTC}, \texttt{9.1\%} \texttt{ETHE}). Even with 100\% cash distribution reinvestment via \texttt{Adj. Close}, CME futures-backed \texttt{BITO} suffered \textbf{-5.46 pp/yr} CAGR drag vs. BTC spot (\textbf{-4.65 pp/yr} worse than \texttt{IBIT}), reflecting persistent contango roll tax; \texttt{BITO}'s elevated 2026 mean volume share (\texttt{29.8\%}) stemmed from a transient mid-July 2026 options-expiry churn surge peaking at \textbf{\$5,559M/day} (\texttt{2026-07-17}) before decaying back below \texttt{10\%} in Q4 2026.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_etf_share_migration_and_drag.png}
+\caption{ETF Share Migration and Total Return Drag}
+\end{figure}
+
+\subsection{High-Frequency 5-Minute VECM, Hasbrouck Information Share, and Lead--Lag Causality}
+
+Table 3 evaluates intraday cash-hour price discovery across \textbf{3,104--3,110} contiguous within-session 5-minute steps using a backward 1-day (78-bar) demeaned spread $z_{t-1}$ to neutralize slow management-fee and dividend accrual.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+Venue Pair (5-Min Contiguous Bars) & Bars & 5m Ret Corr & Spread SD (bps) & Half-Life (min) & $\alpha_A$ ($t$) & $\alpha_B$ ($t$) & Hasbrouck IS Mid (A / B \%) & Granger $B \to A$ ($p$) & Granger $A \to B$ ($p$) \\
+\midrule
+\texttt{IBIT} vs. Binance \texttt{BTC} & 3,110 & \textbf{0.9953} & 5.20 & 35.3 & -0.156 (-1.42) & -0.121 (-1.12) & 47.43 / \textbf{52.57} & 2.10 (0.0988) & 1.17 (0.3215) \\
+\texttt{ETHA} vs. Binance \texttt{ETH} & 3,110 & \textbf{0.9894} & 5.11 & 11.0 & \textbf{-0.231 (-2.03)} & -0.155 (-1.38) & 46.75 / \textbf{53.25} & \textbf{3.37 (0.0177)} & 0.57 (0.6354) \\
+\texttt{IBIT} vs. \texttt{FBTC} & 3,104 & 0.9927 & \textbf{2.61} & \textbf{3.9} & +0.247 (0.94) & \textbf{+0.532 (2.03)} & \textbf{51.24} / 48.76 & 1.79 (0.1460) & 0.68 (0.5655) \\
+\texttt{IBIT} vs. \texttt{BITO} & 3,104 & 0.9780 & 5.38 & 5.8 & -0.002 (-0.02) & +0.186 (1.76) & \textbf{51.39} / 48.61 & 1.86 (0.1338) & \textbf{4.05 (0.0070)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{Within-session 5-minute VECM estimates (\texttt{k=3} lags), Hasbrouck Information Share midpoints, spread half-lives, and Granger causality Wald tests.}
+
+Three sharp hierarchy results emerge: (1) \texttt{IBIT} and Binance BTC spot share 5-minute discovery nearly evenly (\texttt{47.4\% / 52.6\%} Hasbrouck midpoint, $\rho = 0.9953$, \texttt{5.20 bps} spread SD); (2) on Ether, deep offshore Binance spot strictly Granger-causes \texttt{ETHA} ($F = 3.37, p = 0.0177$), forcing \texttt{ETHA} to error-correct ($\alpha_A = -0.231, t = -2.03$); and (3) across regulated U.S. wrappers, physical \texttt{IBIT} unambiguously Granger-leads futures-based \texttt{BITO} ($F = 4.05, p = 0.0070$).
+
+\subsection{Dark-Window Pass-Through \& Causal OOS AP Arbitrage Economics (H3)}
+
+Table 4A establishes daily open-gap pass-through and overnight AP arbitrage across \texttt{IBIT} ($N = 738$) and \texttt{ETHA} ($N = 606$), together with the strict out-of-sample AP mean-reversion trading test in Table 4B.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Specification / Strategy Hurdle & Variable / Sample & Coef / Gross (bps) & SE / Net (8bp Cost) & t-Stat & p-Val / Sharpe & N / R2 \\
+\midrule
+H2a: IBIT Open Gap (\%) & \texttt{btc\_dark\_pct} & \textbf{1.0621} & 0.0330 & \textbf{32.20} & 0.0000 & 738 (\texttt{R2=0.820}) \\
+H2a: IBIT Open Gap (\%) & \texttt{is\_monday} & 0.0525 & 0.1847 & 0.28 & 0.7761 & 738 (\texttt{R2=0.820}) \\
+H2b: IBIT Gap Residual (\%) & \texttt{ibit\_prem\_lag} & \textbf{-0.2229} & 0.0944 & \textbf{-2.36} & \textbf{0.0182} & 737 (\texttt{R2=0.007}) \\
+H2c: IBIT Cash Return (\%) & \texttt{btc\_cash\_pct} & \textbf{0.9929} & 0.0078 & \textbf{126.63} & 0.0000 & 737 (\texttt{R2=0.964}) \\
+H2d: ETHA Open Gap (\%) & \texttt{eth\_dark\_pct} & \textbf{1.0771} & 0.0607 & \textbf{17.73} & 0.0000 & 606 (\texttt{R2=0.759}) \\
+OOS AP Arb (\texttt{>=0 bps} All Days) & Next Open Contrarian & +5.09 bps & -2.91 bps Net & -0.76 & -0.44 Sharpe & 737 (54.0\% win) \\
+OOS AP Arb (\texttt{>=25 bps} Lag Dev) & Next Open Contrarian & +12.54 bps & \textbf{+4.54 bps} Net & +0.69 & +0.40 Sharpe & 334 (57.8\% win) \\
+OOS AP Arb (\texttt{>=50 bps} Lag Dev) & Next Open Contrarian & +18.88 bps & \textbf{+10.88 bps} Net & +1.33 & \textbf{+0.78 Sharpe} & 116 (58.6\% win) \\
+OOS AP Arb (\texttt{>=75 bps} Lag Dev) & Next Open Contrarian & \textbf{+21.54 bps} & \textbf{+13.54 bps} Net & +1.09 & +0.64 Sharpe & 43 (53.5\% win) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{Daily dark-window price discovery regressions (HC3 SEs) and causal out-of-sample AP arbitrage payoffs gross and net of an 8 bps institutional round-trip cost.}
+
+Both \texttt{IBIT} ($\beta = 1.0621$) and \texttt{ETHA} ($\beta = 1.0771$) price overnight/weekend dark returns seamlessly without a Monday premium ($p > 0.77$). Economically, unconditionally fading \texttt{IBIT} cash-hour residuals earns \texttt{+5.09 bps} gross (\texttt{-2.91 bps} net of \texttt{8 bps} spread/hedge cost), confirming that typical basis noise remains tightly bounded inside the AP no-arbitrage corridor; once dislocations exceed \texttt{25--75 bps}, however, gross payoffs climb monotonically (\texttt{+12.54 -> +18.88 -> +21.54 bps}), generating \texttt{+10.88 bps} net (\texttt{+0.78} annualized Sharpe) above \texttt{50 bps}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig3_weekend_gap_passthrough.png}
+\caption{Weekend Gap Pass-Through and AP Arbitrage}
+\end{figure}
+
+\subsection{Macro Integration \& Weekend Volatility Moderation (H4)}
+
+Table 5 reports pre- vs. post-ETF equity-market correlations and Deribit \texttt{DVOL} weekday/weekend dynamics across both BTC and ETH.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Asset & Regime & Equity Days & Corr(S\&P 500) & Corr(dVIX) & Mean DVOL & Weekend Mean dDVOL & Monday Mean dDVOL \\
+\midrule
+BTC & Pre-ETF (2021-03..2024-01) & 704 & 0.3842 & -0.3461 & 69.93 & \textbf{+0.843} & +0.019 \\
+BTC & Post-ETF (2024-01..2026-12) & 739 & \textbf{0.4035} & \textbf{-0.3718} & \textbf{49.30} & \textbf{+0.470} & \textbf{-0.293} \\
+ETH & Pre-ETF (2021-03..2024-07) & 836 & 0.3607 & -0.3273 & 79.32 & +0.651 & +0.424 \\
+ETH & Post-ETF (2024-07..2026-12) & 607 & \textbf{0.4837} & \textbf{-0.4528} & \textbf{65.00} & +0.676 & \textbf{-0.920} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{Pre- vs. Post-ETF equity/VIX correlations and Deribit \texttt{DVOL} weekend/Monday implied-volatility shifts across Bitcoin and Ether.}
+
+Equity integration deepened across both assets (\texttt{BTC} \texttt{0.384 -> 0.404}; \texttt{ETH} \texttt{0.361 -> 0.484}) alongside strong S\&P 500 ($\beta = 1.1064, t = 6.40$) and inverse VIX ($\beta = -0.2322, t = -2.40$) loadings, while CME \texttt{BTC=F} basis averages \texttt{+0.5449\%} ($t = 3.36$) and compresses under VIX stress ($\beta = -0.0170, t = -1.96$). Baseline implied volatility collapsed (\texttt{69.9 -> 49.3} BTC; \texttt{79.3 -> 65.0} ETH), BTC's weekend \texttt{DVOL} drift attenuated (\texttt{wknd\_x\_post} $= -0.5591, t = -1.84, p = 0.0661$), and post-ETF Mondays now exhibit sharp volatility crushes (\texttt{-0.293} BTC; \texttt{-0.920} ETH pts/day) as institutional open-bell liquidity restores dealer gamma supply.
 
 \begin{figure}[htbp]
 \centering
@@ -248,19 +277,21 @@ Equity market integration remained structurally elevated (\texttt{corr(BTC, S\&P
 \caption{Macro Correlation and Weekend DVOL Dynamics}
 \end{figure}
 
-\section{Conclusion \& Implications for Market Structure}
+\section{Conclusion}
 
-Physical U.S. Spot Crypto ETFs neither disconnected Bitcoin from macro risk nor eliminated 24/7 price discovery---instead, they synchronized institutional volatility and liquidity to the Wall Street clock. First, \textbf{34.35\%} of global BTC volume and \textbf{39.70\%} of 24/7 return variance now cluster inside the 35-hour U.S. cash window, punctuated by \texttt{\$445.9M} open bells and \texttt{\$117.7M} AP closing auctions in \texttt{IBIT}. Second, dark-window BTC moves transmit seamlessly into \texttt{IBIT} opens ($\beta = 1.062, R^2 = 0.820$) while APs arbitrate away \textbf{22.3\%} of prior-day basis deviations overnight ($t = -2.36$). Third, accounting accurately for dividend reinvestment proves that futures roll costs imposed a \textbf{-4.65 pp/yr} performance tax on \texttt{BITO} relative to \texttt{IBIT}, locking in \texttt{IBIT}'s \textbf{58.0\%} volume dominance over higher-fee legacy trusts (\texttt{GBTC} at \textbf{4.0\%}). Finally, institutional ETF market-making compressed baseline crypto implied volatility (\texttt{DVOL} \texttt{69.9 -> 49.3}) and replaced persistent weekend fear ramps with systematic Monday volatility mean-reversion.
+Using staggered Difference-in-Differences around Bitcoin vs. Ether ETF approvals, 5-minute VECM price discovery, mechanism placebos, and out-of-sample AP arbitrage backtests, we demonstrate that Wall Street wrappers causally anchored 24/7 digital asset discovery into U.S. cash hours (\texttt{+2.75 to +2.94 pp}, $t = 5.94-6.36$) and created sharp physical creation-redemption auctions (\texttt{IBIT} \texttt{2.29x}, \texttt{ETHA} \texttt{2.24x} vs. futures placebo \texttt{BITO} \texttt{0.66x}). Structural CME roll drag (\texttt{-5.46 pp/yr}) consolidated assets into 25-bps physical leaders (\texttt{IBIT} \texttt{58.0\%}, \texttt{ETHA} \texttt{90.9\%}), cross-clock parity holds within tight \texttt{\textasciitilde{}5.2 bps} 5-minute bounds ($\rho = 0.995$), and ETF market-making compressed implied volatility levels while systematically crushing weekend fear premia at Monday's opening bell.
 
 \begin{thebibliography}{99}
 
 \bibitem{ref1} Ben-David, I., Franzoni, F., \& Moussawi, R. (2018). Do ETFs increase volatility? \emph{Journal of Finance}, 73(6), 2471--2535.
 
-\bibitem{ref2} Hasbrouck, J. (1995). One security, many markets: Determining the contributions to price discovery. \emph{Journal of Finance}, 50(4), 1175--1199.
+\bibitem{ref2} Callaway, B., \& Sant'Anna, P. H. (2021). Difference-in-differences with multiple time periods. \emph{Journal of Econometrics}, 225(2), 200--230.
 
-\bibitem{ref3} Makarov, I., \& Schoar, A. (2020). Trading and arbitrage in cryptocurrency markets. \emph{Journal of Financial Economics}, 135(2), 293--319.
+\bibitem{ref3} Gonzalo, J., \& Granger, C. (1995). Estimation of common long-memory components in cointegrated systems. \emph{Journal of Business \& Economic Statistics}, 13(1), 27--35.
 
-\bibitem{ref4} Shum, P., Hejazi, W., Haryanto, E., \& Rodier, A. (2016). Intraday share price volatility and leveraged ETF rebalancing. \emph{Review of Finance}, 20(6), 2379--2409.
+\bibitem{ref4} Hasbrouck, J. (1995). One security, many markets: Determining the contributions to price discovery. \emph{Journal of Finance}, 50(4), 1175--1199.
+
+\bibitem{ref5} Makarov, I., \& Schoar, A. (2020). Trading and arbitrage in cryptocurrency markets. \emph{Journal of Financial Economics}, 135(2), 293--319.
 
 \end{thebibliography}
 

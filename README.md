@@ -6,27 +6,27 @@
 
 * **Author:** Dr. Tsz Leung Lam (Independent Researcher, Hong Kong)
 * **Paper:** [`paper/PAPER.md`](paper/PAPER.md) | [`paper/PAPER.pdf`](paper/PAPER.pdf) | [`arXiv Source (.tar.gz)`](paper/arxiv/arxiv_submission.tar.gz)
-* **Sample:** 39,267 hourly Binance BTC spot bars (2022–2026), 12,401 daily ETF/macro observations (`IBIT`, `FBTC`, `GBTC`, `BITO`, `ETHA`, `ETHE`, `BTC=F`, `ETH=F`, `^GSPC`, `^VIX`), 6,176 synchronized 15-minute intraday bars, and 2,095 daily Deribit `DVOL` changes.
+* **Sample:** `50,397` hourly Binance BTC & ETH spot bars (`2021-03` through `2026-12`), `18,504` `5m` and `6,176` `15m` ETF bars (`IBIT`, `FBTC`, `ETHA`, `BITO`) vs. `17,856` `5m` Binance BTC/ETH bars, `12,398` daily ETF/macro observations (`GBTC`, `ETHE`, `BTC=F`, `ETH=F`, `^GSPC`, `^VIX`), and `4,198` daily Deribit `DVOL` records.
 
 ## Key Findings
 
-1. **Wall Street Clock Concentration (`34.35%` Vol / `39.70%` Var):** The 35 weekly U.S. equity cash hours (20.8% of the week) generate **34.35%** of global BTC spot volume (up from **31.86%** pre-ETF) at **$132.6M/hr** (**2.55x** weekend hourly liquidity).
-2. **15-Minute Open & AP Close-Auction Bell:** `IBIT` averages **$445.94M/15m** at `09:30 ET`, compresses to **$50.72M/15m** at `12:00 ET`, and surges **2.32x** to **$117.73M/15m** in the `15:45 ET` closing auction. Binance BTC spot spikes synchronously at `09:30 ET` (**$43.55M/15m**, `56.47 bps`) but stays flat at the close (**$18.22M/15m**).
-3. **Dark-Window Price Discovery & Overnight AP Arbitrage:** Dark-market BTC moves pass into `IBIT` open gaps with *β* = `1.0621` (*t* = `32.20`, *R*² = `0.8197`) and zero Monday anomaly (*t* = `0.28`), while **22.29%** of lagged cash-hour `IBIT`-minus-BTC residuals mean-revert at the next `09:30 ET` open (*t* = `-2.36`, *p* = `0.0182`).
-4. **Futures Roll Drag vs. Physical Consolidation:** On a dividend-reinvested `Adj. Close` basis over 2024–2026, `BITO` suffered **-5.46 pp/yr** CAGR underperformance vs. BTC spot (**-4.65 pp/yr** worse than `IBIT`), propelling `IBIT` to **58.0%** of composite 2026 ETF volume (`$2,166.8M/day`) while 150-bps `GBTC` fell to **4.0%**.
-5. **Weekend DVOL Compression:** Deribit BTC `DVOL` declined from **69.93** pre-ETF to **49.30** post-ETF, with weekend volatility ramps nearly halving (`+0.843` to `+0.470` DVOL pts/day) and reverting at Monday open (`-0.293` pts/day).
+1. **Causal Staggered BTC-vs-ETH Diff-in-Diff (`+2.75 pp` to `+2.94 pp`, *t* = `5.94–6.36`):** Exploiting the 6.4-month gap between Spot BTC ETF (Jan 11, 2024) and Spot ETH ETF (Jul 23, 2024) approvals under asset + date fixed effects confirms Spot ETFs shifted **+2.748 pp** of volume (*p* < `0.0001`) and **+5.697 pp** of variance into U.S. equity cash hours—unchanged when excluding Nov 2022 (`+2.940 pp`, *t* = `6.34`), while a 2023 pre-ETF placebo is insignificant (*p* = `0.115`).
+2. **Physical Close-Auction Mechanism vs. Placebos (`2.29x` / `2.24x` vs. `0.66x`):** Physical Spot ETFs (`IBIT` `2.29x`, `ETHA` `2.24x`, `FBTC` `1.76x`) exhibit sharp `15:45 ET` AP creation-redemption spikes, whereas futures-backed `BITO` (`0.66x`) and continuous spot `BTC`/`ETH` (`0.96x–0.99x`) show zero closing-auction cluster.
+3. **5-Min VECM & Hasbrouck Information Share (`3,110` contiguous bars):** `IBIT` and Binance BTC co-move at *ρ* = `0.9953` (`5.20 bps` band SD, `47.43% / 52.57%` Hasbrouck IS), `IBIT` strictly Granger-leads `BITO` (*F* = `4.05`, *p* = `0.0070`), and deep Binance ETH spot leads `ETHA` (*F* = `3.37`, *p* = `0.0177`).
+4. **Overnight Pass-Through & Causal OOS AP Arbitrage:** Dark-window returns pass into open gaps (`IBIT` *β* = `1.062`, *t* = `32.20`, *R*² = `0.820`; `ETHA` *β* = `1.077`, *t* = `17.73`). Unconditionally fading lagged `IBIT` cash deviations loses `-2.91 bps` net of `8 bps` RT costs, confirming arbitrage-band efficiency, but conditioning on `>= 50 bps` dislocations earns **+18.88 bps** gross / **+10.88 bps** net (`+0.78` Sharpe).
+5. **Roll Drag, Winner-Take-Most Consolidation & DVOL Crush:** Dividend-reinvested `BITO` lags BTC spot by **-5.46 pp/yr** (`-4.65 pp/yr` vs. `IBIT`), consolidating volume into 25-bps leaders (`IBIT` `58.0%`; `ETHA` `90.9%`), while `DVOL` dropped (`69.93 -> 49.30` BTC; `79.32 -> 65.00` ETH) and Monday volatility crushes deepened (`-0.293` BTC; `-0.920` ETH pts/day).
 
 ## Repository Structure
 
 ```
 ├── data/
-│   ├── raw/          # Yahoo daily/15m ETF + macro, Binance 15m/1h/1d spot, Deribit DVOL
-│   ├── processed/    # Synchronized daily panel & intraday clock profiles
-│   └── tables/       # Econometric CSV outputs (Tables 1A, 2, 3, 4)
+│   ├── raw/          # Yahoo daily/15m/5m ETF+macro, Binance 5m/15m/1h/1d BTC+ETH, Deribit DVOL
+│   ├── processed/    # Synchronized daily panel, Staggered DiD panel & intraday profiles
+│   └── tables/       # Econometric CSV outputs (Tables 1A, 1B, 1C, 2, 2B, 3, 4, 5, 6)
 ├── paper/
-│   ├── PAPER.md      # Full working paper manuscript
+│   ├── PAPER.md      # Full journal-grade working paper manuscript
 │   ├── PAPER.pdf     # Typeset Tectonic PDF
-│   ├── figures/      # 4 publication-grade 300-DPI PNG figures
+│   ├── figures/      # 5 publication-grade 300-DPI PNG figures
 │   └── arxiv/        # Self-contained LaTeX + .tar.gz bundle
 ├── scripts/
 │   ├── 01_fetch_all_data.py

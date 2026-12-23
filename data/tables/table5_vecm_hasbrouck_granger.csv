@@ -1,0 +1,5 @@
+pair,n_bars,corr_5m_ret,spread_sd_bps,half_life_min,alpha_a,t_alpha_a,alpha_b,t_alpha_b,hasbrouck_is_a_low_pct,hasbrouck_is_a_high_pct,hasbrouck_is_a_mid_pct,hasbrouck_is_b_mid_pct,granger_f_b_to_a,granger_p_b_to_a,granger_f_a_to_b,granger_p_a_to_b
+IBIT vs. Binance BTC Spot (5m),3110,0.9953,5.2,35.3,-0.1563,-1.42,-0.1213,-1.12,8.17,86.68,47.43,52.57,2.1,0.0988,1.17,0.3215
+ETHA vs. Binance ETH Spot (5m),3110,0.9894,5.11,11.0,-0.2308,-2.03,-0.1547,-1.38,5.41,88.09,46.75,53.25,3.37,0.0177,0.57,0.6354
+IBIT vs. FBTC Spot ETF (5m),3104,0.9927,2.61,3.9,0.2473,0.94,0.5319,2.03,3.15,99.33,51.24,48.76,1.79,0.146,0.68,0.5655
+IBIT vs. BITO Futures ETF (5m),3104,0.978,5.38,5.8,-0.0016,-0.02,0.1855,1.76,2.79,100.0,51.39,48.61,1.86,0.1338,4.05,0.007

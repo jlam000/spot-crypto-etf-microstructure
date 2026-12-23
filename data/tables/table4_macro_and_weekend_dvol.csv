@@ -1,3 +1,5 @@
-era,equity_days,corr_btc_sp500,corr_btc_dvix,mean_dvol,wknd_mean_ddvol,mon_mean_ddvol
-Pre-ETF (2021-03..2024-01),704,0.3842,-0.3461,69.93,0.843,0.019
-Post-ETF (2024-01..2026-12),740,0.4009,-0.3702,49.3,0.47,-0.293
+asset,era,equity_days,corr_sp500,corr_dvix,mean_dvol,wknd_mean_ddvol,mon_mean_ddvol
+BTC,Pre-ETF (2021-03..2024-01),704,0.3842,-0.3461,69.93,0.843,0.019
+BTC,Post-ETF (2024-01..2026-12),739,0.4035,-0.3718,49.3,0.47,-0.293
+ETH,Pre-ETF (2021-03..2024-07),836,0.3607,-0.3273,79.32,0.651,0.424
+ETH,Post-ETF (2024-07..2026-12),607,0.4837,-0.4528,65.0,0.676,-0.92

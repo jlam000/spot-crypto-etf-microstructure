@@ -1,4 +1,4 @@
-model,variable,coef,se_hc3,t_hc3,p_hc3,n,r2
+model,variable,coef,se,t_stat,p_val,n,r2
 H2a: IBIT Open Gap (%) ~ BTC Dark Return + Monday,const,-0.0041,0.019,-0.21,0.831,738,0.8197
 H2a: IBIT Open Gap (%) ~ BTC Dark Return + Monday,btc_dark_pct,1.0621,0.033,32.2,0.0,738,0.8197
 H2a: IBIT Open Gap (%) ~ BTC Dark Return + Monday,is_monday,0.0525,0.1847,0.28,0.7761,738,0.8197
@@ -7,11 +7,16 @@ H2b: IBIT Gap Residual (%) ~ Lagged Cash Premium,ibit_prem_lag,-0.2229,0.0944,-2
 H2c: IBIT Cash Return (%) ~ BTC Cash Return + Lagged Cash Premium,const,0.0009,0.0139,0.06,0.9501,737,0.9638
 H2c: IBIT Cash Return (%) ~ BTC Cash Return + Lagged Cash Premium,btc_cash_pct,0.9929,0.0078,126.63,0.0,737,0.9638
 H2c: IBIT Cash Return (%) ~ BTC Cash Return + Lagged Cash Premium,ibit_prem_lag,0.0637,0.0437,1.46,0.1447,737,0.9638
-H3a: Daily BTC Return (%) ~ S&P500 * Post-ETF + VIX,const,-0.0515,0.1386,-0.37,0.7101,1444,0.1576
-H3a: Daily BTC Return (%) ~ S&P500 * Post-ETF + VIX,gspc_pct,1.1041,0.1728,6.39,0.0,1444,0.1576
-H3a: Daily BTC Return (%) ~ S&P500 * Post-ETF + VIX,post_etf,0.0108,0.1752,0.06,0.9508,1444,0.1576
-H3a: Daily BTC Return (%) ~ S&P500 * Post-ETF + VIX,gspc_x_post,-0.3012,0.2438,-1.24,0.2166,1444,0.1576
-H3a: Daily BTC Return (%) ~ S&P500 * Post-ETF + VIX,d_vix,-0.2344,0.0966,-2.43,0.0153,1444,0.1576
+H2d: ETHA Open Gap (%) ~ ETH Dark Return + Monday,const,-0.0072,0.0284,-0.25,0.7994,606,0.7588
+H2d: ETHA Open Gap (%) ~ ETH Dark Return + Monday,eth_dark_pct,1.0771,0.0607,17.73,0.0,606,0.7588
+H2d: ETHA Open Gap (%) ~ ETH Dark Return + Monday,is_monday,0.0156,0.349,0.04,0.9644,606,0.7588
+H2e: ETHA Gap Residual (%) ~ Lagged Cash Premium,const,-0.0007,0.0709,-0.01,0.9925,605,0.0002
+H2e: ETHA Gap Residual (%) ~ Lagged Cash Premium,etha_prem_lag,0.0505,0.1287,0.39,0.6952,605,0.0002
+H3a: Daily BTC Return (%) ~ S&P500 * Post-ETF + VIX,const,-0.0516,0.1386,-0.37,0.7099,1443,0.1583
+H3a: Daily BTC Return (%) ~ S&P500 * Post-ETF + VIX,gspc_pct,1.1064,0.1728,6.4,0.0,1443,0.1583
+H3a: Daily BTC Return (%) ~ S&P500 * Post-ETF + VIX,post_etf,0.001,0.1752,0.01,0.9952,1443,0.1583
+H3a: Daily BTC Return (%) ~ S&P500 * Post-ETF + VIX,gspc_x_post,-0.2952,0.2439,-1.21,0.2262,1443,0.1583
+H3a: Daily BTC Return (%) ~ S&P500 * Post-ETF + VIX,d_vix,-0.2322,0.0967,-2.4,0.0163,1443,0.1583
 H3b: Daily DVOL Change ~ Weekend * Post-ETF + Spot Ret,const,-0.4436,0.1339,-3.31,0.0009,2095,0.1391
 H3b: Daily DVOL Change ~ Weekend * Post-ETF + Spot Ret,is_wknd_day,1.3057,0.1964,6.65,0.0,2095,0.1391
 H3b: Daily DVOL Change ~ Weekend * Post-ETF + Spot Ret,is_mon,0.2789,0.2228,1.25,0.2107,2095,0.1391

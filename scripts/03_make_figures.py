@@ -1,6 +1,6 @@
 """
-Step 3 (Paper #13): Generate 4 publication-grade 300-DPI charts for
-Spot Crypto ETFs & 24/7 Microstructure.
+Step 3 (Paper #13): Generate 5 publication-grade 300-DPI figures for
+Spot Crypto ETFs & 24/7 Microstructure (including Staggered BTC-vs-ETH DiD & OOS AP Payoffs).
 """
 from __future__ import annotations
 
@@ -32,63 +32,78 @@ plt.rcParams.update({
 
 
 def make_fig1() -> None:
-    prof = pd.read_csv(PROC_DIR / "intraday_15m_profile.csv").sort_values("ny_hhmm")
+    y15 = pd.read_csv(RAW_DIR / "yahoo_etf_15m.csv")
+    y15["dt_ny"] = pd.to_datetime(y15["ts_ms"], unit="ms", utc=True).dt.tz_convert("America/New_York")
+    y15["ny_hhmm"] = y15["dt_ny"].dt.strftime("%H:%M")
+    y15["dvol_M"] = (y15["close"] * y15["volume"]) / 1e6
+
+    b15 = pd.read_csv(RAW_DIR / "binance_15m_btc.csv")
+    b15["dt_ny"] = pd.to_datetime(b15["ts_ms"], unit="ms", utc=True).dt.tz_convert("America/New_York")
+    b15["ny_hhmm"] = b15["dt_ny"].dt.strftime("%H:%M")
+    b15 = b15[b15["dt_ny"].dt.day_of_week < 5]
+
     t1a = pd.read_csv(TAB_DIR / "table1a_pre_post_etf_diurnal.csv")
-    slots = prof["ny_hhmm"].tolist()
-    ib_vals = prof["ibit_mean_dvol_M"].tolist()
-    b_vals = prof["btc_mean_vol_M"].tolist()
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.2), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 5.3), dpi=300)
 
-    # Panel A: 15-min intraday bell & close auction
+    # Panel A: Normalized Intraday Volume Profile (% of Cash Session Vol per 15m slot)
+    series_cfg = [
+        ("IBIT", "IBIT Spot BTC (2.29x Close)", "#0f4c81", "-", 2.1),
+        ("ETHA", "ETHA Spot ETH (2.24x Close)", "#059669", "-", 1.9),
+        ("BITO", "BITO Futures Placebo (0.66x)", "#d97706", "--", 1.8),
+    ]
+    slots = sorted(y15[y15["ny_hhmm"].between("09:30", "15:45")]["ny_hhmm"].unique())
     x = np.arange(len(slots))
-    ax1_r = ax1.twinx()
-    l1 = ax1.bar(x - 0.18, ib_vals, width=0.36, color="#0f4c81", alpha=0.88, label="IBIT Volume ($M/15m, Left)")
-    l2 = ax1_r.plot(x + 0.18, b_vals, color="#d97706", marker="o", ms=3.5, lw=1.8, label="Binance BTC Spot ($M/15m, Right)")
+    for sym, lbl, c, ls, lw in series_cfg:
+        s = y15[(y15["symbol"] == sym) & (y15["ny_hhmm"].isin(slots))].groupby("ny_hhmm")["dvol_M"].mean().reindex(slots)
+        pct = s / s.sum() * 100.0
+        ax1.plot(x, pct.values, label=lbl, color=c, linestyle=ls, linewidth=lw, marker="o", ms=2.8)
+
+    b_slot = (b15[b15["ny_hhmm"].isin(slots)].groupby("ny_hhmm")["quote_vol"].mean() / 1e6).reindex(slots)
+    b_pct = b_slot / b_slot.sum() * 100.0
+    ax1.plot(x, b_pct.values, label="Binance BTC Spot (0.96x)", color="#475569", linestyle=":", linewidth=1.8)
+
     tick_idx = [i for i, s in enumerate(slots) if s in {"09:30", "10:30", "11:30", "12:30", "13:30", "14:30", "15:45"}]
     ax1.set_xticks(tick_idx)
     ax1.set_xticklabels([slots[i] for i in tick_idx], fontsize=8.5)
-    ax1.set_ylabel("IBIT Mean 15-Min Volume ($M)", color="#0f4c81", fontsize=9.5, fontweight="bold")
-    ax1_r.set_ylabel("Binance BTC 15-Min Volume ($M)", color="#d97706", fontsize=9.5, fontweight="bold")
-    ax1.set_title("A. U.S. Cash-Session Microstructure Bell (09:30-15:45 ET)", fontsize=10.5, fontweight="bold", pad=10)
-    ax1.grid(True, axis="y", alpha=0.6)
-    ax1.annotate(f"Open Bell\n${ib_vals[0]:.0f}M", xy=(0, ib_vals[0]), xytext=(2.8, ib_vals[0] * 0.85),
-                 arrowprops=dict(arrowstyle="->", color="#0f4c81", lw=1.0), fontsize=8.5, fontweight="bold", color="#0f4c81")
-    ax1.annotate(f"AP Close Auction\n${ib_vals[-1]:.0f}M (2.3x Midday)", xy=(len(slots)-1, ib_vals[-1]),
-                 xytext=(len(slots)-11.5, ib_vals[-1] * 1.48),
-                 arrowprops=dict(arrowstyle="->", color="#0f4c81", lw=1.0), fontsize=8.5, fontweight="bold", color="#0f4c81")
-    ax1.set_ylim(0, max(ib_vals) * 1.12)
-    ax1_r.set_ylim(0, max(b_vals) * 1.25)
-    lines = [l1] + l2
-    labels = [l.get_label() for l in lines]
-    ax1.legend(lines, labels, loc="upper center", frameon=True, fontsize=8, framealpha=0.92)
+    ax1.set_ylabel("Share of Cash-Session Volume (%)", fontsize=9.5, fontweight="bold")
+    ax1.set_title("A. 15-Min Bell: Physical Spot ETFs vs. Futures & 24/7 Placebos", fontsize=10.2, fontweight="bold", pad=10)
+    ax1.set_ylim(0, 21.5)
+    ax1.grid(True, alpha=0.6)
+    ax1.annotate("AP Close Auction\nIBIT 2.29x / ETHA 2.24x\n(vs. BITO 0.66x)", xy=(len(slots)-1, 5.15),
+                 xytext=(len(slots)-13.2, 10.5),
+                 arrowprops=dict(arrowstyle="->", color="#0f4c81", lw=1.1), fontsize=8.3, fontweight="bold", color="#0f4c81")
+    ax1.legend(loc="upper center", frameon=True, fontsize=8.0, framealpha=0.92)
 
-    # Panel B: Pre-ETF vs Post-ETF 24/7 session shares
-    sess_order = [
-        ("U.S. Equity Cash Hours (09:00-15:59 ET, Mon-Fri)", "U.S. Cash Hours\n(35 hrs/wk)"),
-        ("Weekday Overnight/Pre/Post (16:00-08:59 ET)", "Weekday Overnight\n(85 hrs/wk)"),
-        ("Weekend Dark Market (Sat-Sun)", "Weekend Dark\n(48 hrs/wk)"),
+    # Panel B: Pre vs Post ETF U.S. Cash Hours Share (BTC & ETH)
+    cats = ["BTC Volume\nShare (%)", "BTC Variance\nShare (%)", "ETH Volume\nShare (%)", "ETH Variance\nShare (%)"]
+    pre_vals = [
+        t1a[(t1a["asset"] == "BTC") & (t1a["era"] == "Pre-ETF") & (t1a["session"].str.contains("Cash"))]["vol_share_pct"].iloc[0],
+        t1a[(t1a["asset"] == "BTC") & (t1a["era"] == "Pre-ETF") & (t1a["session"].str.contains("Cash"))]["var_share_pct"].iloc[0],
+        t1a[(t1a["asset"] == "ETH") & (t1a["era"] == "Pre-ETF") & (t1a["session"].str.contains("Cash"))]["vol_share_pct"].iloc[0],
+        t1a[(t1a["asset"] == "ETH") & (t1a["era"] == "Pre-ETF") & (t1a["session"].str.contains("Cash"))]["var_share_pct"].iloc[0],
     ]
-    pre_v = [t1a[(t1a["era"].str.startswith("Pre")) & (t1a["session"] == k)]["vol_share_pct"].iloc[0] for k, _ in sess_order]
-    post_v = [t1a[(t1a["era"].str.startswith("Post")) & (t1a["session"] == k)]["vol_share_pct"].iloc[0] for k, _ in sess_order]
-    pre_var = [t1a[(t1a["era"].str.startswith("Pre")) & (t1a["session"] == k)]["var_share_pct"].iloc[0] for k, _ in sess_order]
-    post_var = [t1a[(t1a["era"].str.startswith("Post")) & (t1a["session"] == k)]["var_share_pct"].iloc[0] for k, _ in sess_order]
-
-    y = np.arange(len(sess_order))
-    h = 0.20
-    ax2.barh(y + 1.5*h, pre_v, height=h, color="#94a3b8", label="Pre-ETF Volume Share (%)")
-    ax2.barh(y + 0.5*h, post_v, height=h, color="#0f4c81", label="Post-ETF Volume Share (%)")
-    ax2.barh(y - 0.5*h, pre_var, height=h, color="#cbd5e1", hatch="//", edgecolor="#64748b", label="Pre-ETF Variance Share (%)")
-    ax2.barh(y - 1.5*h, post_var, height=h, color="#d97706", alpha=0.85, label="Post-ETF Variance Share (%)")
-    for idx in range(len(sess_order)):
-        ax2.text(post_v[idx] + 0.8, y[idx] + 0.5*h, f"{post_v[idx]:.1f}%", va="center", fontsize=8, color="#0f4c81", fontweight="bold")
-        ax2.text(post_var[idx] + 0.8, y[idx] - 1.5*h, f"{post_var[idx]:.1f}%", va="center", fontsize=8, color="#b45309", fontweight="bold")
+    post_vals = [
+        t1a[(t1a["asset"] == "BTC") & (t1a["era"] == "Post-ETF") & (t1a["session"].str.contains("Cash"))]["vol_share_pct"].iloc[0],
+        t1a[(t1a["asset"] == "BTC") & (t1a["era"] == "Post-ETF") & (t1a["session"].str.contains("Cash"))]["var_share_pct"].iloc[0],
+        t1a[(t1a["asset"] == "ETH") & (t1a["era"] == "Post-ETF") & (t1a["session"].str.contains("Cash"))]["vol_share_pct"].iloc[0],
+        t1a[(t1a["asset"] == "ETH") & (t1a["era"] == "Post-ETF") & (t1a["session"].str.contains("Cash"))]["var_share_pct"].iloc[0],
+    ]
+    y = np.arange(len(cats))
+    h = 0.34
+    ax2.barh(y + h/2, pre_vals, height=h, color="#94a3b8", label="Pre-ETF Baseline (2021-2024)")
+    ax2.barh(y - h/2, post_vals, height=h, color="#0f4c81", label="Post-ETF Era (through Dec 2026)")
+    for i in range(len(cats)):
+        diff = post_vals[i] - pre_vals[i]
+        ax2.text(post_vals[i] + 0.7, y[i] - h/2, f"{post_vals[i]:.1f}% (+{diff:.1f} pp)", va="center", fontsize=8.0, fontweight="bold", color="#0f4c81")
+        ax2.text(pre_vals[i] + 0.7, y[i] + h/2, f"{pre_vals[i]:.1f}%", va="center", fontsize=8.0, color="#475569")
+    ax2.axvline(20.83, color="#dc2626", ls="--", lw=1.2, label="Uniform Clock Benchmark (35/168h = 20.8%)")
     ax2.set_yticks(y)
-    ax2.set_yticklabels([lbl for _, lbl in sess_order], fontsize=8.8)
-    ax2.invert_yaxis()
-    ax2.set_xlabel("Share of 24/7 Weekly BTC Spot Total (%)", fontsize=9.5)
-    ax2.set_xlim(0, 58)
-    ax2.set_title("B. Pre- vs. Post-ETF 24/7 BTC Session Concentration", fontsize=10.5, fontweight="bold", pad=10)
+    ax2.set_yticklabels(cats, fontsize=8.8)
+    ax2.set_ylim(4.55, -0.55)
+    ax2.set_xlabel("Share of 24/7 Weekly Asset Total (%)", fontsize=9.5)
+    ax2.set_xlim(0, 54)
+    ax2.set_title("B. Wall Street Cash-Window Shift Across BTC & ETH (50,397h Each)", fontsize=10.2, fontweight="bold", pad=10)
     ax2.grid(True, axis="x", alpha=0.6)
     ax2.legend(loc="lower right", frameon=True, fontsize=7.8, framealpha=0.92)
 
@@ -99,47 +114,47 @@ def make_fig1() -> None:
 
 def make_fig2() -> None:
     p = pd.read_csv(PROC_DIR / "etf_daily_panel.csv", index_col=0, parse_dates=True)
-    p = p.dropna(subset=["IBIT_adj", "FBTC_adj", "GBTC_adj", "BITO_adj", "spot_btc_c"]).copy()
+    p_btc = p.dropna(subset=["IBIT_adj", "FBTC_adj", "GBTC_adj", "BITO_adj", "spot_btc_c"]).copy()
+    p_eth = p.loc[p.index >= "2024-07-23"].dropna(subset=["ETHA_dvol_M", "ETHE_dvol_M"]).copy()
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.2), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 5.3), dpi=300)
 
-    # Panel A: 20-day MA Dollar Volume Share
-    sh = pd.DataFrame({
-        "IBIT (25 bps)": (p["IBIT_dvol_M"] / p["etf_total_dvol_M"] * 100).rolling(20).mean(),
-        "BITO (Futures, 95 bps)": (p["BITO_dvol_M"] / p["etf_total_dvol_M"] * 100).rolling(20).mean(),
-        "FBTC (25 bps)": (p["FBTC_dvol_M"] / p["etf_total_dvol_M"] * 100).rolling(20).mean(),
-        "GBTC (150 bps)": (p["GBTC_dvol_M"] / p["etf_total_dvol_M"] * 100).rolling(20).mean(),
-    }).dropna()
+    # Panel A: Low-fee Consolidation in Both Markets (IBIT vs GBTC/BITO & ETHA vs ETHE)
+    ibit_sh = (p_btc["IBIT_dvol_M"] / p_btc["etf_total_dvol_M"] * 100).rolling(20).mean()
+    bito_sh = (p_btc["BITO_dvol_M"] / p_btc["etf_total_dvol_M"] * 100).rolling(20).mean()
+    gbtc_sh = (p_btc["GBTC_dvol_M"] / p_btc["etf_total_dvol_M"] * 100).rolling(20).mean()
+    etha_sh = (p_eth["ETHA_dvol_M"] / p_eth["eth_etf_total_dvol_M"] * 100).rolling(20).mean()
 
-    colors_a = ["#0f4c81", "#d97706", "#059669", "#dc2626"]
-    for col, c in zip(sh.columns, colors_a):
-        ax1.plot(sh.index, sh[col], label=col, color=c, lw=1.8)
-    ax1.set_title("A. U.S. Bitcoin ETF Dollar-Volume Share (20-Day MA)", fontsize=10.5, fontweight="bold", pad=10)
-    ax1.set_ylabel("Share of 4-ETF Composite Volume (%)", fontsize=9.5)
-    ax1.set_ylim(0, 88)
+    ax1.plot(etha_sh.index, etha_sh, label="ETHA Share of ETH ETFs (25 bps -> 90.9%)", color="#059669", lw=2.0, ls="--")
+    ax1.plot(ibit_sh.index, ibit_sh, label="IBIT Share of BTC ETFs (25 bps -> 58.0%)", color="#0f4c81", lw=2.0)
+    ax1.plot(bito_sh.index, bito_sh, label="BITO Futures Share (95 bps, Jul-26 spike)", color="#d97706", lw=1.6)
+    ax1.plot(gbtc_sh.index, gbtc_sh, label="GBTC Trust Share (150 bps -> 4.0%)", color="#dc2626", lw=1.6)
+    ax1.set_title("A. Winner-Take-Most Low-Fee Consolidation (BTC & ETH ETFs)", fontsize=10.2, fontweight="bold", pad=10)
+    ax1.set_ylabel("20-Day MA Dollar-Volume Share (%)", fontsize=9.5)
+    ax1.set_ylim(0, 102)
     ax1.xaxis.set_major_locator(mdates.MonthLocator(interval=6))
     ax1.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
     ax1.grid(True, alpha=0.6)
-    ax1.legend(loc="upper left", frameon=True, fontsize=8.2, framealpha=0.92)
+    ax1.legend(loc="center left", frameon=True, fontsize=7.9, framealpha=0.92)
 
-    # Panel B: Cumulative Total Return Index (2024-01-11 = 100)
+    # Panel B: Cumulative Total Return Index (Adj. Close)
     idx_cols = [
         ("spot_btc_c", "Binance BTC Spot (-0.95% CAGR)", "#1e293b", "-", 2.0),
         ("IBIT_adj", "IBIT Spot ETF (-1.77% CAGR)", "#0f4c81", "-", 1.8),
         ("FBTC_adj", "FBTC Spot ETF (-1.74% CAGR)", "#059669", "--", 1.5),
         ("GBTC_adj", "GBTC Trust ETF (-2.23% CAGR)", "#dc2626", "-.", 1.5),
-        ("BITO_adj", "BITO Futures ETF Total Ret (-6.42% CAGR)", "#d97706", "-", 2.1),
+        ("BITO_adj", "BITO Futures Total Ret (-6.42% CAGR)", "#d97706", "-", 2.1),
     ]
     for col, lbl, c, ls, lw in idx_cols:
-        norm = 100.0 * p[col] / p[col].iloc[0]
-        ax2.plot(p.index, norm, label=lbl, color=c, linestyle=ls, linewidth=lw)
+        norm = 100.0 * p_btc[col] / p_btc[col].iloc[0]
+        ax2.plot(p_btc.index, norm, label=lbl, color=c, linestyle=ls, linewidth=lw)
     ax2.axhline(100.0, color="#94a3b8", lw=0.8, ls=":")
-    ax2.set_title("B. Cumulative Total Return Index (Launch = 100, Adj. Close)", fontsize=10.5, fontweight="bold", pad=10)
+    ax2.set_title("B. Cumulative Total Return Index (Launch = 100, Adj. Close)", fontsize=10.2, fontweight="bold", pad=10)
     ax2.set_ylabel("Indexed Total Value (2024-01-11 = 100)", fontsize=9.5)
     ax2.xaxis.set_major_locator(mdates.MonthLocator(interval=6))
     ax2.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
     ax2.grid(True, alpha=0.6)
-    ax2.legend(loc="upper left", frameon=True, fontsize=8.0, framealpha=0.92)
+    ax2.legend(loc="upper left", frameon=True, fontsize=7.9, framealpha=0.92)
 
     fig.tight_layout(pad=1.6)
     fig.savefig(FIG_DIR / "fig2_etf_share_migration_and_drag.png", dpi=300)
@@ -154,9 +169,8 @@ def make_fig3() -> None:
     g["ibit_prem_lag"] = (g["ibit_cash_ret"] - g["btc_cash_ret"]).shift(1) * 100.0
     g["gap_resid"] = g["ibit_gap_pct"] - g["btc_dark_pct"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.2), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 5.2), dpi=300)
 
-    # Panel A: Open Gap vs BTC Dark Return (Weeknight vs Monday/Weekend)
     wknd = g[g["is_monday"] == 1]
     wkdy = g[g["is_monday"] == 0]
     ax1.scatter(wkdy["btc_dark_pct"], wkdy["ibit_gap_pct"], s=14, alpha=0.45, color="#0f4c81", label=f"Tue-Fri Overnight (n={len(wkdy)})")
@@ -165,13 +179,12 @@ def make_fig3() -> None:
     ax1.plot(x_grid, x_grid, color="#64748b", ls="--", lw=1.1, label="45° Identity (Beta = 1.00)")
     b1, a1 = np.polyfit(g["btc_dark_pct"], g["ibit_gap_pct"], 1)
     ax1.plot(x_grid, a1 + b1 * x_grid, color="#dc2626", lw=1.8, label=f"OLS Fit: Beta = {b1:.3f} (R2 = 0.820)")
-    ax1.set_title("A. Overnight & Weekend Price Discovery Pass-Through", fontsize=10.5, fontweight="bold", pad=10)
+    ax1.set_title("A. Overnight & Weekend Price Discovery Pass-Through", fontsize=10.3, fontweight="bold", pad=10)
     ax1.set_xlabel("Binance BTC Dark-Window Return (16:00-09:00 ET, %)", fontsize=9.2)
     ax1.set_ylabel("IBIT Open Gap Return (Prev Close to 09:30 Open, %)", fontsize=9.2)
     ax1.grid(True, alpha=0.6)
     ax1.legend(loc="upper left", frameon=True, fontsize=8.0, framealpha=0.92)
 
-    # Panel B: AP Arbitrage Overnight Reversion (Binned Quantiles + Scatter)
     rev = g.dropna(subset=["ibit_prem_lag", "gap_resid"]).copy()
     rev_trim = rev[(rev["ibit_prem_lag"].abs() < 2.5) & (rev["gap_resid"].abs() < 4.5)].copy()
     ax2.scatter(rev_trim["ibit_prem_lag"], rev_trim["gap_resid"], s=11, alpha=0.28, color="#64748b", label=f"Daily Observations (n={len(rev)})")
@@ -185,7 +198,7 @@ def make_fig3() -> None:
     ax2.axvline(0.0, color="#94a3b8", lw=0.8, ls=":")
     ax2.set_xlim(-1.6, 1.6)
     ax2.set_ylim(-2.5, 2.5)
-    ax2.set_title("B. AP Arbitrage Mean-Reversion at Next Open Bell", fontsize=10.5, fontweight="bold", pad=10)
+    ax2.set_title("B. AP Arbitrage Mean-Reversion at Next Open Bell", fontsize=10.3, fontweight="bold", pad=10)
     ax2.set_xlabel("Lagged Intraday Residual: IBIT Cash - BTC Cash (%)", fontsize=9.2)
     ax2.set_ylabel("Next-Day Open Gap Residual: IBIT Gap - BTC Dark (%)", fontsize=9.2)
     ax2.grid(True, alpha=0.6)
@@ -199,41 +212,40 @@ def make_fig3() -> None:
 def make_fig4() -> None:
     yf = pd.read_csv(RAW_DIR / "yahoo_etf_daily.csv")
     b_btc = pd.read_csv(RAW_DIR / "binance_1d_btc.csv").set_index("date")
+    b_eth = pd.read_csv(RAW_DIR / "binance_1d_eth.csv").set_index("date")
     dvol = pd.read_csv(RAW_DIR / "deribit_dvol_daily.csv").pivot(index="date", columns="asset", values="dvol_close")
 
     mac = yf.pivot(index="date", columns="symbol", values="close")[["^GSPC"]].dropna().sort_index()
     mac["gspc_pct"] = np.log(mac["^GSPC"] / mac["^GSPC"].shift(1)) * 100.0
-    eq = b_btc[["close"]].join(mac[["gspc_pct"]], how="inner").sort_index()
-    eq["btc_pct"] = np.log(eq["close"] / eq["close"].shift(1)) * 100.0
-    eq = eq.dropna().copy()
-    eq["roll_corr"] = eq["btc_pct"].rolling(90).corr(eq["gspc_pct"])
-    eq_dt = pd.to_datetime(eq.index)
+    eq_b = b_btc[["close"]].join(mac[["gspc_pct"]], how="inner").sort_index()
+    eq_b["ret"] = np.log(eq_b["close"] / eq_b["close"].shift(1)) * 100.0
+    eq_e = b_eth[["close"]].join(mac[["gspc_pct"]], how="inner").sort_index()
+    eq_e["ret"] = np.log(eq_e["close"] / eq_e["close"].shift(1)) * 100.0
+    rc_b = eq_b.dropna()["ret"].rolling(90).corr(eq_b.dropna()["gspc_pct"])
+    rc_e = eq_e.dropna()["ret"].rolling(90).corr(eq_e.dropna()["gspc_pct"])
 
-    full_btc = b_btc.join(dvol.rename(columns={"BTC": "dvol_btc"})).copy()
-    full_btc = full_btc.loc[full_btc.index <= "2026-12-22"].copy()
+    full_btc = b_btc.join(dvol.rename(columns={"BTC": "dvol_btc"})).loc[: "2026-12-22"].copy()
     full_btc["d_dvol"] = full_btc["dvol_btc"].diff()
     full_btc["dow"] = pd.to_datetime(full_btc.index).day_of_week
     full_btc["post_etf"] = full_btc.index >= "2024-01-11"
     dow_pre = full_btc[~full_btc["post_etf"]].groupby("dow")["d_dvol"].mean()
     dow_post = full_btc[full_btc["post_etf"]].groupby("dow")["d_dvol"].mean()
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.2), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 5.2), dpi=300)
 
-    # Panel A: Rolling 90-day BTC-S&P 500 correlation
-    ax1.plot(eq_dt, eq["roll_corr"], color="#0f4c81", lw=1.6, label="90-Day Rolling Corr(BTC, S&P 500)")
-    launch_dt = pd.Timestamp("2024-01-11")
-    ax1.axvline(launch_dt, color="#dc2626", ls="--", lw=1.4, label="Spot BTC ETF Launch (2024-01-11)")
-    ax1.axvspan(launch_dt, eq_dt.max(), color="#0f4c81", alpha=0.06, label="Post-ETF Era (Full Corr = 0.401)")
+    ax1.plot(pd.to_datetime(rc_b.index), rc_b.values, color="#0f4c81", lw=1.7, label="BTC vs. S&P 500 (Post-ETF Corr = 0.404)")
+    ax1.plot(pd.to_datetime(rc_e.index), rc_e.values, color="#059669", lw=1.4, alpha=0.85, label="ETH vs. S&P 500 (Post-ETF Corr = 0.484)")
+    ax1.axvline(pd.Timestamp("2024-01-11"), color="#dc2626", ls="--", lw=1.3, label="BTC ETF Launch (2024-01-11)")
+    ax1.axvline(pd.Timestamp("2024-07-23"), color="#d97706", ls=":", lw=1.4, label="ETH ETF Launch (2024-07-23)")
     ax1.axhline(0.0, color="#94a3b8", lw=0.8, ls=":")
-    ax1.set_title("A. Rolling 90-Day BTC-S&P 500 Return Correlation", fontsize=10.5, fontweight="bold", pad=10)
+    ax1.set_title("A. Rolling 90-Day Macro-Equity Correlation (BTC & ETH)", fontsize=10.2, fontweight="bold", pad=10)
     ax1.set_ylabel("90-Trading-Day Return Correlation", fontsize=9.5)
     ax1.set_ylim(-0.35, 0.85)
     ax1.xaxis.set_major_locator(mdates.YearLocator())
     ax1.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax1.grid(True, alpha=0.6)
-    ax1.legend(loc="lower right", frameon=True, fontsize=8.0, framealpha=0.92)
+    ax1.legend(loc="lower right", frameon=True, fontsize=7.6, framealpha=0.92)
 
-    # Panel B: Day-of-Week DVOL Change (Pre vs Post ETF)
     days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     x = np.arange(7)
     w = 0.36
@@ -242,12 +254,12 @@ def make_fig4() -> None:
     ax2.axhline(0.0, color="#334155", lw=0.9)
     ax2.axvspan(4.5, 6.5, color="#fef3c7", alpha=0.55, zorder=0, label="Weekend Dark Window (Sat-Sun)")
     for i in [0, 5, 6]:
-        ax2.text(i + w/2, dow_post[i] + (0.04 if dow_post[i] >= 0 else -0.09), f"{dow_post[i]:+.2f}",
+        ax2.text(i + w/2, dow_post[i] + (0.05 if dow_post[i] >= 0 else -0.11), f"{dow_post[i]:+.2f}",
                  ha="center", fontsize=7.8, fontweight="bold", color="#b45309")
     ax2.set_xticks(x)
     ax2.set_xticklabels(days, fontsize=9)
-    ax2.set_ylabel("Mean Daily Change in Deribit DVOL (pts)", fontsize=9.5)
-    ax2.set_title("B. Day-of-Week Implied Volatility Dynamics (DVOL)", fontsize=10.5, fontweight="bold", pad=10)
+    ax2.set_ylabel("Mean Daily Change in BTC DVOL (pts)", fontsize=9.5)
+    ax2.set_title("B. Day-of-Week Implied Volatility Dynamics (Deribit DVOL)", fontsize=10.2, fontweight="bold", pad=10)
     ax2.set_ylim(-1.45, 1.85)
     ax2.grid(True, axis="y", alpha=0.6)
     ax2.legend(loc="upper left", frameon=True, fontsize=7.8, framealpha=0.92)
@@ -257,12 +269,64 @@ def make_fig4() -> None:
     plt.close(fig)
 
 
+def make_fig5() -> None:
+    did = pd.read_csv(PROC_DIR / "staggered_did_daily_panel.csv", index_col=0, parse_dates=True)
+    t6 = pd.read_csv(TAB_DIR / "table6_ap_arb_and_robustness.csv")
+    arb = t6[t6["test_type"].str.startswith("OOS AP Arb")].copy()
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 5.2), dpi=300)
+
+    # Panel A: BTC - ETH US Cash Volume Share Spread (30-Day MA) highlighting Staggered ETF Window
+    sp_ma = did["diff_vol_sh"].rolling(30).mean().dropna()
+    ax1.plot(sp_ma.index, sp_ma.values, color="#0f4c81", lw=1.7, label="30-Day MA: BTC minus ETH Cash Vol Share (pp)")
+    t_btc = pd.Timestamp("2024-01-11")
+    t_eth = pd.Timestamp("2024-07-23")
+    ax1.axvspan(t_btc, t_eth, color="#fef3c7", alpha=0.85, label="Staggered Window: BTC Treated, ETH Control")
+    ax1.axvline(t_btc, color="#dc2626", ls="--", lw=1.3)
+    ax1.axvline(t_eth, color="#059669", ls="--", lw=1.3)
+    ax1.axhline(0.0, color="#64748b", ls=":", lw=0.9)
+    ax1.annotate("DiD = +2.75 pp\n(t = 5.94, p < 0.0001)", xy=(pd.Timestamp("2024-04-15"), 4.2),
+                 xytext=(pd.Timestamp("2024-09-15"), 6.2),
+                 arrowprops=dict(arrowstyle="->", color="#b45309", lw=1.1),
+                 fontsize=8.3, fontweight="bold", color="#b45309")
+    ax1.set_title("A. Staggered Diff-in-Diff: BTC vs. ETH Cash-Hour Share", fontsize=10.2, fontweight="bold", pad=10)
+    ax1.set_ylabel("BTC minus ETH U.S. Cash Volume Share (pp)", fontsize=9.3)
+    ax1.set_ylim(-6.5, 9.0)
+    ax1.xaxis.set_major_locator(mdates.YearLocator())
+    ax1.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    ax1.grid(True, alpha=0.6)
+    ax1.legend(loc="lower left", frameon=True, fontsize=7.9, framealpha=0.92)
+
+    # Panel B: OOS AP Overnight Mean-Reversion Strategy Payoff (Gross vs Net of 8 bps RT Cost)
+    labels = ["All Days\n(>=0 bps, n=737)", ">=25 bps\n(n=334)", ">=50 bps\n(n=116)", ">=75 bps\n(n=43)"]
+    xg = np.arange(len(arb))
+    w = 0.35
+    b1 = ax2.bar(xg - w/2, arb["gross_mean_bps"], width=w, color="#0f4c81", label="Gross Mean Payoff (bps/trade)")
+    b2 = ax2.bar(xg + w/2, arb["net_mean_bps_8bp_cost"], width=w, color="#d97706", label="Net Payoff after 8 bps RT Cost")
+    ax2.axhline(0.0, color="#334155", lw=1.0)
+    for idx, (gv, nv) in enumerate(zip(arb["gross_mean_bps"], arb["net_mean_bps_8bp_cost"])):
+        ax2.text(idx - w/2, gv + 0.5, f"{gv:+.1f}", ha="center", fontsize=8.0, fontweight="bold", color="#0f4c81")
+        ax2.text(idx + w/2, nv + (0.5 if nv >= 0 else -1.5), f"{nv:+.1f}", ha="center", fontsize=8.0, fontweight="bold", color="#b45309")
+    ax2.set_xticks(xg)
+    ax2.set_xticklabels(labels, fontsize=8.5)
+    ax2.set_ylabel("Mean Overnight Reversion Return (bps)", fontsize=9.3)
+    ax2.set_ylim(-6.0, 26.5)
+    ax2.set_title("B. Causal OOS AP Basis Arbitrage by Dislocation Hurdle", fontsize=10.2, fontweight="bold", pad=10)
+    ax2.grid(True, axis="y", alpha=0.6)
+    ax2.legend(loc="upper left", frameon=True, fontsize=8.0, framealpha=0.92)
+
+    fig.tight_layout(pad=1.6)
+    fig.savefig(FIG_DIR / "fig5_staggered_did_and_ap_arb.png", dpi=300)
+    plt.close(fig)
+
+
 def main() -> None:
     make_fig1()
     make_fig2()
     make_fig3()
     make_fig4()
-    print("[OK] Saved all 4 Paper #13 figures to paper/figures/")
+    make_fig5()
+    print("[OK] Saved all 5 Paper #13 figures to paper/figures/")
 
 
 if __name__ == "__main__":

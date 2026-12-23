@@ -1,0 +1,7 @@
+instrument,days,open_0930_M,midday_1200_M,close_1545_M,close_to_midday_ratio,open_plus_close_share_pct
+IBIT (Spot BTC),58,414.66,49.28,112.8,2.29,26.73
+FBTC (Spot BTC),58,37.58,8.55,15.03,1.76,18.42
+BITO (CME Futures),58,46.04,36.62,24.1,0.66,7.59
+ETHA (Spot ETH),58,87.44,15.61,34.98,2.24,23.62
+Binance BTCUSDT (Spot),44,42.72,18.37,17.57,0.96,10.86
+Binance ETHUSDT (Spot),44,16.49,7.88,7.79,0.99,10.46
