@@ -1,0 +1,7 @@
+era,session,n_hours,vol_share_pct,var_share_pct,mean_hourly_vol_M,mean_abs_ret_bps
+Post-ETF (2024-2026),"U.S. Equity Cash Hours (09:00-15:59 ET, Mon-Fri)",5383,34.35,39.7,132.6,49.28
+Post-ETF (2024-2026),Weekday Overnight/Pre/Post (16:00-08:59 ET),13072,47.09,42.5,74.8,31.28
+Post-ETF (2024-2026),Weekend Dark Market (Sat-Sun),7392,18.56,17.8,52.1,24.47
+Pre-ETF (2022-2024),"U.S. Equity Cash Hours (09:00-15:59 ET, Mon-Fri)",2792,31.86,39.18,203.8,43.71
+Pre-ETF (2022-2024),Weekday Overnight/Pre/Post (16:00-08:59 ET),6787,48.01,47.42,126.3,29.33
+Pre-ETF (2022-2024),Weekend Dark Market (Sat-Sun),3841,20.14,13.41,93.6,21.08
