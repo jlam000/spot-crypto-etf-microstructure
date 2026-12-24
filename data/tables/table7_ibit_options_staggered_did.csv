@@ -1,0 +1,16 @@
+window,outcome,n_days,btc_pre,btc_post,eth_pre,eth_post,did_coef,se_hac10,t_hac10,p_val
+Clean_BTC_Only_Opt (2024-07..2025-04),"Implied Volatility (DVOL, pts)",260,55.65,56.35,64.0,70.26,-5.55,1.03,-5.39,0.0
+Both_Opt_vs_Pre (2025-04..2026-12),"Implied Volatility (DVOL, pts)",743,55.65,43.87,64.0,64.01,-11.785,1.189,-9.91,0.0
+Placebo_PreOpt (2024-09-20 cut),"Implied Volatility (DVOL, pts)",119,,,,,3.011,1.125,2.68,0.00745
+Clean_BTC_Only_Opt (2024-07..2025-04),"30d Realized Volatility (RV30, %)",260,50.37,50.77,63.09,74.39,-10.897,1.793,-6.08,0.0
+Both_Opt_vs_Pre (2025-04..2026-12),"30d Realized Volatility (RV30, %)",743,50.37,41.06,63.09,64.47,-10.689,2.107,-5.07,0.0
+Placebo_PreOpt (2024-09-20 cut),"30d Realized Volatility (RV30, %)",119,,,,,1.903,1.652,1.15,0.24928
+Clean_BTC_Only_Opt (2024-07..2025-04),"Variance Risk Premium (DVOL-RV30, pts)",260,5.28,5.58,0.91,-4.13,5.348,1.396,3.83,0.00013
+Both_Opt_vs_Pre (2025-04..2026-12),"Variance Risk Premium (DVOL-RV30, pts)",743,5.28,2.81,0.91,-0.46,-1.096,1.473,-0.74,0.45694
+Placebo_PreOpt (2024-09-20 cut),"Variance Risk Premium (DVOL-RV30, pts)",119,,,,,1.107,1.165,0.95,0.34173
+Clean_BTC_Only_Opt (2024-07..2025-04),U.S. Cash-Hour Volume Share (%),186,44.73,44.85,41.52,40.94,0.703,0.848,0.83,0.40713
+Both_Opt_vs_Pre (2025-04..2026-12),U.S. Cash-Hour Volume Share (%),530,44.73,40.74,41.52,41.74,-4.214,0.75,-5.62,0.0
+Placebo_PreOpt (2024-09-20 cut),U.S. Cash-Hour Volume Share (%),85,,,,,2.074,1.146,1.81,0.07017
+Clean_BTC_Only_Opt (2024-07..2025-04),U.S. Cash-Hour Variance Share (%),186,52.65,48.98,48.06,41.38,3.01,2.442,1.23,0.21769
+Both_Opt_vs_Pre (2025-04..2026-12),U.S. Cash-Hour Variance Share (%),530,52.65,46.65,48.06,44.51,-2.446,1.676,-1.46,0.14448
+Placebo_PreOpt (2024-09-20 cut),U.S. Cash-Hour Variance Share (%),85,,,,,-0.445,3.187,-0.14,0.88888

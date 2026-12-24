@@ -73,6 +73,16 @@ def test_vecm_roll_drag_and_oos_ap_arbitrage() -> None:
     assert t6.loc["Placebo DiD Break (2023-01-11 inside Pre-ETF)", "annualized_net_sharpe"] > 0.05  # p-val > 0.05
 
 
+def test_ibit_options_staggered_did() -> None:
+    t7 = pd.read_csv(ROOT / "data/tables/table7_ibit_options_staggered_did.csv")
+    cl_dvol = t7[(t7["window"].str.startswith("Clean_BTC_Only")) & (t7["outcome"].str.startswith("Implied"))].iloc[0]
+    cl_rv = t7[(t7["window"].str.startswith("Clean_BTC_Only")) & (t7["outcome"].str.startswith("30d Realized"))].iloc[0]
+    cl_vrp = t7[(t7["window"].str.startswith("Clean_BTC_Only")) & (t7["outcome"].str.startswith("Variance Risk"))].iloc[0]
+    assert cl_dvol["did_coef"] < -4.0 and cl_dvol["t_hac10"] < -4.0
+    assert cl_rv["did_coef"] < -8.0 and cl_rv["t_hac10"] < -4.0
+    assert cl_vrp["did_coef"] > 3.0 and cl_vrp["t_hac10"] > 3.0
+
+
 def test_figures_generated() -> None:
     for fn in [
         "fig1_diurnal_bell_and_close_auction.png",
@@ -80,6 +90,7 @@ def test_figures_generated() -> None:
         "fig3_weekend_gap_passthrough.png",
         "fig4_macro_beta_and_weekend_dvol.png",
         "fig5_staggered_did_and_ap_arb.png",
+        "fig6_ibit_options_launch_did.png",
     ]:
         p = ROOT / "paper" / "figures" / fn
         assert p.exists() and p.stat().st_size > 20000
